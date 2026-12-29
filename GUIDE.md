@@ -1,0 +1,30 @@
+# Blocky shorts studio (FunRun)
+Vertical 1080x1920, 30 fps, 16-24 s, English speech + captions, original blocky characters. Never use Roblox characters, logos or the word Roblox in titles: these are not made in Roblox.
+
+## Audience and tone
+General audience, aimed at 13+: suspense, dry humour, real stakes. Uploaded with made_for_kids=false, so write it for teens: no nursery tone, no toy-ad feel. Scary is fine; no gore, no suicide or self-harm, no sexual content, no real people, no brands, no known characters.
+
+## What makes one work
+- Frame 1 already shows the problem, and a line is spoken before 0.3 s.
+- A new turn every 2-3 s. 6-8 scenes. Vary shots: close, wide, over the shoulder.
+- Last 3 s: a NEW question, not an answer. Next episode opens on that exact moment and pays it off within 5 s.
+- Each episode must make sense alone. No two episodes with the same structure: YouTube limits repetitive mass-produced uploads.
+
+## Making an episode
+`./setup.sh` once. Files: `eps/<id>.js` (picture) and `eps/<id>.json` (voices, lines, sound). Best example: `eps/floor13-001.*`.
+1. `python3 make.py <id> frames` -> LOOK at `out/<id>.sheet.jpg`. Fix faces hidden, limbs through props, dark faces, caption over the key thing. Printed line timings must not overlap.
+2. `python3 make.py <id> render` (about 3 min) -> look at the final sheet, read HEARD: key lines must be recognisable. Slow a line down (speed 0.7-0.9) if not.
+A series' set lives in its first episode file; move shared code to `sets/<series>.js` and import it.
+lib.js: `caveman()` (key B), `dino(big,col,dark)` (P / M), `guy({...})`, `mkEgg`, `canyon()`, `campfire()`, `box`, `grp`, `sign`, `arms`, `onHead`, `runPose`, `dust`, `run`. Faces: happy hungry hm shock soft panic. Set `o.key` to the letter used in the JSON; mouths follow the voice. Everything must be a pure function of time.
+Characters face +z, camera default at z=10, visible width there is about 5.5. Characters are about 5.3 tall. Keep the top 300 px and bottom 400 px free of key things.
+Sound names: boom pop crack crackle roar drone riser steps drums ding buzz rumble slide zap heart sting whoosh thud (arguments in audio.py). Voices: [kokoro voice, pitch]. Bonk am_fenrir .94, Pip af_bella 1.42, dino mother bf_emma .72, egg thing am_onyx .68, Milo am_puck 1.0, his double am_puck .86, elevator bf_emma .92.
+Bonk & Pip 1-2 were made before lib.js: scene code for the cliff, licking and egg scenes is in reference/.
+
+## Series (10 each, 30 in all)
+**Bonk & Pip** - caveman Bonk babysits dinos. Ep 2 ended with red eyes in the black egg saying "Mama". 3: it hatches, tiny and cute, but its shadow is huge and moves by itself. 4: the shadow eats the campfire; dark. 5: one baby is missing. 6: tracks lead to a cave with drawings of Bonk, drawn long ago. 7: the drawings show tomorrow. 8: Bonk tries to break the prophecy and causes it. 9: the mother returns and bows to the black one. 10: the egg shell was a door; a hand from our time reaches out.
+**Floor 13** - pizza courier Milo stuck in a lift. Ep 1 ended with his own double saying "Don't deliver it" as doors shut. 2: the box is ticking; the order name is Milo. 3: every floor is 13. 4: he meets the guest in 1313, who has been waiting 40 years. 5: rule two: never let it hold the door. 6: the mirror Milo steps out. 7: which one is real, both know the answer. 8: the voice in the lift is a prisoner. 9: down button appears. 10: he gets out, it is yesterday, and he is handed the same pizza.
+**Cabin 6** - five friends snowed in; the table is set for six. 1: "There are five of us. Who set six plates?" 2: roll call gives six voices. 3: the photo from today has six people and one has no face. 4: footprints lead out, none lead in. 5: someone remembers a different trip. 6: lights out, everyone holds hands, too many hands. 7: they vote on who does not belong. 8: wrong one. 9: the sixth was protecting them from what is outside. 10: spring, rescuers find a table for seven.
+Plots may change if view counts say so: make more of what gets watched.
+
+## Publishing
+Copy the mp4 to branch `videos` (one commit), then upload from https://raw.githubusercontent.com/Krismyre-sudo/funrun-videos/videos/<id>.mp4 . Never force-push. Record the YouTube id in state.json on branch `studio`.
