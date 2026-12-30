@@ -1,0 +1,9 @@
+{"voices":{"T":["am_michael",1.0],"M":["af_heart",1.05],"J":["am_eric",1.0],"V":["bf_isabella",1.0],"S":["am_puck",0.95],"G":["am_onyx",0.9]},
+"lines":[[0.08,"T","Who set six plates?",1.0],[1.65,"M","There's only five of us.",1.0],
+[3.3,"J","The door's buried.",1.0],[4.7,"J","So nobody got in.",0.95],
+[6.4,"V","It's still warm.",0.9],[7.8,"V","And half eaten.",0.9],
+[9.4,"T","Nobody move.",0.95],[10.65,"M","Nobody did!",0.95],
+[12.65,"J","It finished the soup.",0.95],[14.25,"S","How rude.",0.9],
+[15.5,"M","Okay. Nobody panic.",1.0],[17.25,"G","Pass the salt, please.",0.9]],
+"reverb":["G"],
+"sfx":[["boom",0,0.7],["drone",0,3.1,0.3],["thud",3.12,0.9],["whoosh",3.1,0.6,0.5],["drone",3.1,9.3,0.4],["sting",7.75,0.35],["heart",9.3,10.2,80,0.6],["slide",10.25,0.55,0.7],["sting",10.35,0.5],["drone",9.3,11.8,0.5],["zap",11.5],["boom",11.8,1.0],["zap",12.7],["heart",12.7,15.4,75,0.4],["drone",12.7,17.1,0.35],["sting",18.85,0.55],["boom",19.55,0.8]]}
