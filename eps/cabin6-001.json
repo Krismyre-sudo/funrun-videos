@@ -1,4 +1,4 @@
-{"voices":{"T":["am_michael",1.0],"M":["af_heart",1.05],"J":["am_eric",1.0],"V":["bf_isabella",1.0],"S":["am_puck",0.95],"G":["am_onyx",0.9]},
+{"voices":{"T":["am_michael",1.0],"M":["af_heart",1.05],"J":["am_eric",1.0],"V":["af_nova",1.0],"S":["am_puck",0.95],"G":["am_onyx",0.9]},
 "lines":[[0.08,"T","Who set six plates?",1.0],[1.65,"M","There's only five of us.",1.0],
 [3.3,"J","The door's buried.",1.0],[4.7,"J","So nobody got in.",0.95],
 [6.4,"V","It's still warm.",0.9],[7.8,"V","And half eaten.",0.9],
