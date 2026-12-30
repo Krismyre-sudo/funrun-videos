@@ -183,6 +183,208 @@ class Escape:
         s.pt=n;circ(f,x,y,s.rad,(255,255,255));circ(f,x,y,s.rad-6,hsv(s.t*.12,.55,1))
         text(f,'CAN IT ESCAPE?' if s.out is None else 'IT ESCAPED!',CX,235,112,(255,255,255) if s.out is None else (90,225,255))
         text(f,f'{len(s.rings)} ring'+('s' if len(s.rings)>1 else '')+' left' if s.rings else f'{s.k} bounces',CX,1660,86,(90,225,255));return f
+# ---- 4: eight balls race down a course
+RC=[((90,80,255),'RED'),((60,150,255),'ORANGE'),((60,220,255),'YELLOW'),((90,215,90),'GREEN'),((225,215,70),'CYAN'),((255,140,60),'BLUE'),((240,100,180),'PURPLE'),((200,150,255),'PINK')]
+class Race:
+    T=34;SUB=8;rad=38;FIN=7300
+    def __init__(s,seed=0,sim=False):
+        r=random.Random(seed);s.rn=r;s.fx=random.Random(1);s.t=0;s.pt=[];s.ev=[];s.win=None;s.end=None;s.sim=sim;s.cam=-640.;s.lead=-1;s.ch=[];s.last=-1;s.sm=1.
+        o=list(range(8));r.shuffle(o);s.b=[dict(p=[155+110*k+r.uniform(-7,7),r.uniform(-8,8)],v=[r.uniform(-60,60),0.],i=i) for k,i in enumerate(o)]
+        s.pg=[];s.sg=[];s.sp=[]   # pegs x,y,r,bouncy | segments x0,y0,x1,y1 | spinners x,y,len,speed,arms
+        def pegs(y0,n):
+            for q in range(n):
+                for k in range(7 if q%2 else 6):s.pg.append([(30 if q%2 else 115)+170*k,y0+170*q,17,0,0.])
+        pegs(350,7)
+        for q in range(3):
+            y=1620+390*q;s.sg.append((40,y,770,y+260) if q%2==0 else (1040,y,310,y+260))
+        s.sp+=[(290,3090,185,2.1,2),(790,3090,185,-2.1,2),(540,3500,250,1.7,2)]
+        for q in range(4):
+            for k in range(3 if q%2 else 4):s.pg.append([(207 if q%2 else 40)+333*k,3950+230*q,60,1,0.])
+        s.sg+=[(40,4880,390,5110),(1040,4880,690,5110)];s.sp.append((540,5400,240,-2.4,2));pegs(5780,4)
+        s.sg+=[(540,6480,230,6640),(540,6480,850,6640)];s.sp+=[(300,6930,190,-2.3,2),(780,6930,190,2.3,2)]
+        if not sim:s.gr=np.mgrid[0:H,0:W][0].astype(np.float32)
+    def hit(s,b,qx,qy,rr,e,sv=(0,0)):
+        p,v=b['p'],b['v'];dx,dy=p[0]-qx,p[1]-qy;d=math.hypot(dx,dy)
+        if d>=rr or d==0:return False
+        nx,ny=dx/d,dy/d;p[0]=qx+nx*rr;p[1]=qy+ny*rr;k=(v[0]-sv[0])*nx+(v[1]-sv[1])*ny
+        if k<0:v[0]-=(1+e)*k*nx;v[1]-=(1+e)*k*ny;return -k
+        return False
+    def snd(s,n,g):
+        if s.t-s.last>.045:s.ev.append((s.t,'n',n,g));s.last=s.t
+    def step(s):
+        near=lambda y,m:abs(y)<m
+        for _ in range(s.SUB):
+            ly=max(b['p'][1] for b in s.b);s.sm+=((.3 if s.FIN-420<ly and s.win is None else 1)-s.sm)*.02
+            dt=1/FPS/s.SUB*s.sm;s.t+=1/FPS/s.SUB
+            if s.t<1.1:continue
+            s.a=getattr(s,'a',0)+dt
+            for b in s.b:
+                p,v=b['p'],b['v'];v[1]+=1150*(1+min(.9,(ly-p[1])/900))*dt;q=math.exp(-.3*dt);v[0]*=q;v[1]*=q;sp=math.hypot(*v)
+                if sp>1050:v[0]*=1050/sp;v[1]*=1050/sp
+                p[0]+=v[0]*dt;p[1]+=v[1]*dt
+                if p[0]<40+s.rad:p[0]=40+s.rad;v[0]=abs(v[0])*.6
+                if p[0]>1040-s.rad:p[0]=1040-s.rad;v[0]=-abs(v[0])*.6
+                vis=near(p[1]-ly,900)
+                for g in s.pg:
+                    if near(p[1]-g[1],110) and near(p[0]-g[0],110):
+                        k=s.hit(b,g[0],g[1],g[2]+s.rad,.5)
+                        if k:
+                            j=s.rn.uniform(-40,40);v[0]+=j
+                            if g[3]:
+                                n=(p[0]-g[0],p[1]-g[1]);d=math.hypot(*n);v[0]+=n[0]/d*330;v[1]+=n[1]/d*330;g[4]=1
+                                if vis:s.snd(9+b['i']%6,.4)
+                            elif k>60 and vis:s.snd(2+b['i'],.26)
+                for x0,y0,x1,y1 in s.sg:
+                    if y0-90<p[1]<y1+90:
+                        u=min(1,max(0,((p[0]-x0)*(x1-x0)+(p[1]-y0)*(y1-y0))/((x1-x0)**2+(y1-y0)**2)));k=s.hit(b,x0+u*(x1-x0),y0+u*(y1-y0),s.rad+11,.25)
+                        if k and k>90 and vis:s.snd(1+b['i'],.24)
+                for x,y,L,w,n in s.sp:
+                    if near(p[1]-y,L+60):
+                        for z in range(n):
+                            an=w*s.a+z*math.pi/n;c,q=math.cos(an),math.sin(an);u=min(L,max(-L,(p[0]-x)*c+(p[1]-y)*q));k=s.hit(b,x+u*c,y+u*q,s.rad+13,.35,(-w*u*q,w*u*c))
+                            if k and k>80 and vis:s.snd(5+b['i'],.28)
+            for x in range(8):
+                for y in range(x):
+                    A,B=s.b[x],s.b[y];dx,dy=B['p'][0]-A['p'][0],B['p'][1]-A['p'][1]
+                    if abs(dx)<2*s.rad and abs(dy)<2*s.rad:
+                        d=math.hypot(dx,dy)
+                        if 0<d<2*s.rad:
+                            nx,ny=dx/d,dy/d;o=(2*s.rad-d)/2;A['p'][0]-=nx*o;A['p'][1]-=ny*o;B['p'][0]+=nx*o;B['p'][1]+=ny*o;k=(A['v'][0]-B['v'][0])*nx+(A['v'][1]-B['v'][1])*ny
+                            if k>0:k*=.8;A['v'][0]-=k*nx;A['v'][1]-=k*ny;B['v'][0]+=k*nx;B['v'][1]+=k*ny
+            L=max(s.b,key=lambda b:b['p'][1])
+            if L['i']!=s.lead and s.win is None:s.lead=L['i'];s.ch.append(s.t)
+            if s.win is None and L['p'][1]>s.FIN:
+                s.win=L['i'];s.wt=s.t;s.end=s.t+2.1;s.gap=L['p'][1]-sorted(b['p'][1] for b in s.b)[-2];s.ev.append((s.t,'b',0,1.));[s.ev.append((s.t+.1+.1*q,'l',5+2*q,.45)) for q in range(6)]
+                if not s.sim:
+                    for _ in range(150):a=s.fx.uniform(0,math.tau);k=s.fx.uniform(200,1100);s.pt.append([L['p'][0],s.FIN,k*math.cos(a),k*math.sin(a)-400,s.fx.uniform(.8,1.8),RC[s.win][0] if s.fx.random()<.6 else (255,255,255),s.fx.uniform(6,15)])
+        ly=min(s.FIN,max(b['p'][1] for b in s.b));s.cam+=(max(s.cam,ly-1200)-s.cam)*.1
+    def draw(s):
+        c0=s.cam;hue=.62+.05*c0/900;c=np.array(hsv(hue,.6,.23),np.float32);sh=1.15-.45*np.abs(s.gr-1000)/1000;sh=sh*np.where(((s.gr+c0*.5)//240)%2>0,1.,.86);f=(c*sh[...,None]).clip(0,255).astype(np.uint8)
+        Y=lambda y:y-c0
+        fy=int(Y(s.FIN))
+        if fy<H+80:
+            for k in range(25):
+                for j in range(2):cv2.rectangle(f,(40+40*k,fy+40*j),(79+40*k,fy+39+40*j),(245,245,245) if (k+j)%2 else (30,30,30),-1)
+            text(f,'FINISH',CX,fy+150,110)
+        for x in (28,1052):cv2.line(f,(x,0),(x,H),(215,200,195),18)
+        for x0,y0,x1,y1 in s.sg:
+            if -300<Y(y0)<H+50:cv2.line(f,(x0,int(Y(y0))),(x1,int(Y(y1))),(235,220,210),22,AA)
+        for g in s.pg:
+            y=Y(g[1])
+            if -80<y<H+80:
+                g[4]*=.88
+                if g[3]:circ(f,g[0],y,g[2]+9*g[4],(150+int(100*g[4]),110+int(100*g[4]),255));circ(f,g[0],y,g[2]-14,(110,60,215))
+                else:circ(f,g[0],y,g[2],(235,220,210))
+        a=getattr(s,'a',0)
+        for x,y,L,w,n in s.sp:
+            y=Y(y)
+            if -300<y<H+300:
+                for z in range(n):
+                    q=w*a+z*math.pi/n;dx,dy=L*math.cos(q),L*math.sin(q);cv2.line(f,(int(x-dx),int(y-dy)),(int(x+dx),int(y+dy)),(80,205,255),26,AA)
+                circ(f,x,y,24,(40,120,200))
+        O=sorted(s.b,key=lambda b:-b['p'][1])
+        if s.t<1.1:cv2.line(f,(40,int(Y(56))),(1040,int(Y(56))),(80,205,255),16)
+        for b in O[::-1]:
+            x,y=b['p'][0],Y(b['p'][1])
+            if s.win is not None and b['i']==s.win:continue
+            if -60<y<H+60:circ(f,x,y,s.rad,RC[b['i']][0]);circ(f,x,y,s.rad,(255,255,255),4);text(f,str(b['i']+1),x,y,52)
+        n=[]
+        for q in s.pt:
+            q[0]+=q[2]/FPS;q[1]+=q[3]/FPS;q[3]+=1000/FPS;q[4]-=1/FPS
+            if q[4]>0:circ(f,q[0],Y(q[1]),q[6]*min(1,q[4]*2),q[5]);n.append(q)
+        s.pt=n
+        f[:440]=(f[:440]*.22).astype(np.uint8);cv2.line(f,(0,440),(W,440),(215,200,195),6)
+        if s.win is None:text(f,'PICK A NUMBER',CX,180,112);
+        else:text(f,f'{RC[s.win][1]} WINS!',CX,180,128,RC[s.win][0])
+        for k,b in enumerate(O):
+            tx=125+118.5*k;b['sx']=b.get('sx',tx)+(tx-b.get('sx',tx))*.2
+        for b in O[::-1]:
+            z=48 if b is O[0] else 38;circ(f,b['sx'],345,z,RC[b['i']][0]);circ(f,b['sx'],345,z,(255,255,255),6 if b is O[0] else 3);text(f,str(b['i']+1),b['sx'],345,56 if b is O[0] else 44)
+        if s.win is not None:
+            q=min(1,(s.t-s.wt)*2.2);q=1-(1-q)**3;b=O[0] if O[0]['i']==s.win else [b for b in s.b if b['i']==s.win][0];x=b['p'][0]+(CX-b['p'][0])*q;y=min(Y(b['p'][1]),1400)*(1-q)+930*q;r=s.rad+150*q
+            circ(f,x,y,r,RC[s.win][0]);circ(f,x,y,r,(255,255,255),10);text(f,str(s.win+1),x,y,52 if q<.15 else 210)
+        return f
+# ---- 5: four colours paint the floor
+class Paint:
+    T=26;SUB=6;S=960;OX,OY=60,480;rad=46;GO=.9;HIDE=16.5;STOP=21.
+    def __init__(s,seed=0,sim=False):
+        r=random.Random(seed);s.rn=r;s.t=0;s.ev=[];s.sim=sim;s.win=None;s.end=s.STOP+3.;s.ix=np.zeros((240,240),np.uint8);s.pc=[0]*4;s.lead=[];s.stars=0;s.star=None;s.nx=2.4;s.sh=0;s.sps=[]
+        s.b=[]
+        for i,(x,y) in enumerate(((150,150),(810,150),(150,810),(810,810))):
+            a=r.uniform(0,math.tau);s.b.append(dict(p=[x,y],v=[math.cos(a),math.sin(a)],i=i,pl=0))
+        if not sim:s.bg=bg((50,34,26));s.fl=np.full((960,960,3),(74,62,58),np.uint8);[cv2.line(s.fl,(k*96,0),(k*96,960),(84,72,68),2) for k in range(1,10)];[cv2.line(s.fl,(0,k*96),(960,k*96),(84,72,68),2) for k in range(1,10)]
+    def dab(s,x,y,r,i):
+        cv2.circle(s.ix,(int(x*4),int(y*4)),int(r*4),i+1,-1,cv2.LINE_8,4)
+        if not s.sim:cv2.circle(s.fl,(int(x*16),int(y*16)),int(r*16),tuple(int(c*.82) for c in COL[i][0]),-1,AA,4)
+    def step(s):
+        dt=1/FPS/s.SUB
+        for _ in range(s.SUB):
+            s.t+=dt
+            if s.t<s.GO or s.t>=s.STOP:continue
+            spd=800+16*s.t
+            for b in s.b:
+                p,v=b['p'],b['v'];p[0]+=v[0]*spd*dt;p[1]+=v[1]*spd*dt
+                for k in (0,1):
+                    if (p[k]<s.rad and v[k]<0) or (p[k]>s.S-s.rad and v[k]>0):
+                        v[k]=-v[k];p[k]=min(s.S-s.rad,max(s.rad,p[k]));j=s.rn.uniform(-.3,.3);c,q=math.cos(j),math.sin(j);w=[v[0]*c-v[1]*q,v[0]*q+v[1]*c]
+                        if w[k]*v[k]>0.05:b['v']=v=w
+                        s.ev.append((s.t,'n',4+b['i']*2,.24))
+                if s.star and math.hypot(p[0]-s.star[0],p[1]-s.star[1])<s.rad+44:
+                    s.stars+=1;s.sps.append([s.star[0],s.star[1],b['i'],s.t]);s.star=None;s.nx=s.t+1.5;s.sh=1;s.ev.append((s.t,'b',0,.8));s.ev.append((s.t,'l',8+b['i'],.4))
+            for q in s.sps:
+                z=(s.t-q[3])/.28
+                if z<1.1:s.dab(q[0],q[1],185*min(1,z)**.5,q[2])
+            for x in range(4):
+                for y in range(x):
+                    A,B=s.b[x],s.b[y];dx,dy=B['p'][0]-A['p'][0],B['p'][1]-A['p'][1];d=math.hypot(dx,dy)
+                    if 0<d<2*s.rad:
+                        n=(dx/d,dy/d);o=(2*s.rad-d)/2;k=(A['v'][0]-B['v'][0])*n[0]+(A['v'][1]-B['v'][1])*n[1]
+                        for C,g in ((A,-1),(B,1)):
+                            for z in (0,1):C['p'][z]=min(s.S-s.rad,max(s.rad,C['p'][z]+g*n[z]*o));C['v'][z]+=g*max(0,k)*n[z]
+                            h=math.hypot(*C['v']) or 1;C['v']=[C['v'][0]/h,C['v'][1]/h]
+                        if k>0:s.ev.append((s.t,'n',12+s.rn.randrange(4),.26))
+            for b in s.b:s.dab(*b['p'],s.rad+6,b['i'])
+        if s.star is None and s.nx<s.t<s.STOP-1:s.star=[s.rn.uniform(130,830),s.rn.uniform(130,830)];s.ev.append((s.t,'n',16,.2))
+        s.pc=[100*c/57600 for c in np.bincount(s.ix.ravel(),minlength=5)[1:5]]
+        l=int(np.argmax(s.pc))
+        if s.GO+.5<s.t<=s.STOP and (not s.lead or s.lead[-1][1]!=l):s.lead.append((s.t,l))
+        if s.t>=s.STOP and not hasattr(s,'stp'):s.stp=1;s.ev.append((s.t,'b',0,.6));[s.ev.append((s.t+.1*q,'n',2+q,.3)) for q in range(11)]
+        if s.t>=s.STOP+1.25 and s.win is None:s.win=l;s.wt=s.t;s.ev.append((s.t,'b',0,1.1));[s.ev.append((s.t+.05+.1*q,'l',5+2*q,.45)) for q in range(6)]
+        if s.STOP-3.01<s.t<s.STOP and int(s.t*FPS)%60==0:s.ev.append((s.t,'l',10,.35))
+    def draw(s):
+        f=s.bg.copy();s.sh*=.86;oy=s.OY+int(9*s.sh*math.sin(s.t*80));f[oy:oy+960,s.OX:s.OX+960]=s.fl
+        if s.win is not None:
+            q=min(1,(s.t-s.wt)*3);R=f[oy:oy+960,s.OX:s.OX+960];m=cv2.resize(s.ix,(960,960),interpolation=cv2.INTER_NEAREST)!=s.win+1;R[m]=(R[m]*(1-.72*q)).astype(np.uint8)
+        cv2.rectangle(f,(s.OX-8,oy-8),(s.OX+967,oy+967),(225,212,205),14,AA)
+        if s.star:
+            x,y=s.star[0]+s.OX,s.star[1]+oy;z=44+5*math.sin(s.t*9);P=[(x+(z if k%2==0 else z*.48)*math.sin(k*math.pi/5+s.t*2),y-(z if k%2==0 else z*.48)*math.cos(k*math.pi/5+s.t*2)) for k in range(10)];P=np.int32(P);cv2.fillPoly(f,[P],(255,255,255),AA);cv2.polylines(f,[P],True,(40,30,30),5,AA)
+        for b in s.b:
+            x,y=b['p'][0]+s.OX,b['p'][1]+oy;circ(f,x,y,s.rad,COL[b['i']][0]);circ(f,x,y,s.rad,(255,255,255),7);circ(f,x-15,y-16,9,(255,255,255))
+        left=s.STOP-s.t
+        if s.win is not None:text(f,COL[s.win][1]+' WINS!',CX,250,140,COL[s.win][0])
+        else:
+            text(f,'MOST PAINT WINS',CX,190,102)
+            text(f,'Pick a color!' if s.t<2.6 else ('Star = paint bomb' if s.t<5.5 else (f'{max(1,math.ceil(left))} seconds left' if left>0 else 'Counting...')),CX,330,84,(90,225,255))
+        top=max(s.pc)
+        for i in range(4):
+            y=1520+0*i;x=60+245*i;hid=s.HIDE<s.t<s.STOP;p=s.pc[i]
+            if s.t>=s.STOP and s.win is None:p=min(p,(s.t-s.STOP)/1.2*max(s.pc))
+            cv2.rectangle(f,(x,y),(x+225,y+120),COL[i][0] if s.win in (None,i) else tuple(int(c*.4) for c in COL[i][0]),-1)
+            if (s.win==i) or (s.win is None and not hid and s.t>s.GO+.5 and s.pc[i]==top and s.t<s.STOP):cv2.rectangle(f,(x,y),(x+225,y+120),(255,255,255),10)
+            text(f,'?' if hid else f'{p:.1f}%',x+112,y+60,66)
+        return f
+def pick(cls,n=120):
+    out=[]
+    for z in range(n):
+        o=cls(z,True);N=int(o.T*FPS)
+        for _ in range(N):
+            o.step()
+            if o.win is not None:break
+        if o.win is None:continue
+        if cls is Race:out.append((round(o.wt,1),z,o.win+1,round(o.gap),len(o.ch),[round(o.wt-c,1) for c in o.ch[-3:]]))
+        else:
+            q=sorted(o.pc)[::-1];out.append((round(q[0]-q[1],2),z,[round(c,1) for c in o.pc],o.stars,len(o.lead),[(round(a,1),b) for a,b in o.lead[-3:]]))
+    return sorted(out)
 def seeds():
     best=[]
     for z in range(400):
@@ -200,7 +402,10 @@ def seeds():
 if __name__=='__main__':
     n=sys.argv[2] if len(sys.argv)>2 else ''
     if sys.argv[1]=='seeds':print(*seeds());sys.exit()
-    z=int(sys.argv[3]);o={'split':Split,'last':lambda:Last(z),'escape':lambda:Escape(z)}[n]()
+    if sys.argv[1]=='pick':
+        for q in pick({'race':Race,'paint':Paint}[n],int(sys.argv[3])):print(*q)
+        sys.exit()
+    z=int(sys.argv[3]);o={'race':lambda:Race(z),'paint':lambda:Paint(z),'split':Split,'last':lambda:Last(z),'escape':lambda:Escape(z)}[n]()
     N=int(o.T*FPS)
     if sys.argv[1]=='still':
         ims=[];w=[float(q) for q in sys.argv[4:]]
@@ -210,6 +415,9 @@ if __name__=='__main__':
         cv2.imwrite(n+'.jpg',np.hstack(ims));print(n,len(getattr(o,'p',[])),getattr(o,'bt',None))
     else:
         p=subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {FPS} -i - -c:v libx264 -crf 19 -preset veryfast -pix_fmt yuv420p {n}.v.mp4'.split(),stdin=subprocess.PIPE)
-        for i in range(N):o.step();p.stdin.write(cv2.cvtColor(o.draw(),cv2.COLOR_BGR2RGB).tobytes())
-        p.stdin.close();assert p.wait()==0;audio(n,o.ev,N/FPS)
+        k=0
+        for i in range(N):
+            o.step();p.stdin.write(cv2.cvtColor(o.draw(),cv2.COLOR_BGR2RGB).tobytes());k+=1
+            if getattr(o,'end',None) and o.t>=o.end:break
+        N=k;p.stdin.close();assert p.wait()==0;audio(n,o.ev,N/FPS)
         subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'{n}.v.mp4','-i',f'{n}.wav','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart',sys.argv[4]],check=True)

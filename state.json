@@ -3,7 +3,9 @@
  "balls": [
   {"id":"ball-02-last-color","title":"Pick a Color. Only One Survives 🔴🔵🟢🟡","description":"Four colors, five lives each, one spinning trap. Which color did you pick? #simulation #satisfying #shorts","type":"last","youtube_id":"-cEAhal7I94"},
   {"id":"ball-01-every-bounce","title":"Every Bounce Makes One More Ball 🤯 Wait for 1,024","description":"One ball. Every bounce adds another. Then it all goes boom. #simulation #satisfying #shorts","type":"split","youtube_id":"LXPdBzlYnUo"},
-  {"id":"ball-03-escape","title":"12 Spinning Rings. Can It Escape? 🌀","description":"One small ball against twelve rotating rings. #simulation #satisfying #shorts","type":"escape","youtube_id":null}
+  {"id":"ball-03-escape","title":"12 Spinning Rings. Can It Escape? 🌀","description":"One small ball against twelve rotating rings. #simulation #satisfying #shorts","type":"escape","youtube_id":null},
+  {"id":"ball-04-race","title":"8 Balls, 1 Finish Line. Pick a Number 🏁","description":"Pegs, ramps, spinners and bumpers. Which number did you pick? #simulation #marblerace #shorts","type":"race","seed":140,"learning":"Startregel: innsats i første sekund og avgjørelse helt mot slutten. Ny bane: kappløp med åtte tall, siste lederskifte 0,6 s før mål. Ingen aktiv test.","youtube_id":null},
+  {"id":"ball-05-paint","title":"Most Paint Wins. Pick a Color 🎨","description":"Four colors, one floor, 20 seconds. Did your color win? #simulation #satisfying #shorts","type":"paint","seed":43,"learning":"Startregel: noe nytt hvert 3. sekund (malingsbomber). Ny regel: størst areal vinner, tallene skjules mot slutten. Ingen aktiv test.","youtube_id":null}
  ],
  "rain": [
   {"id":"rain-04-forest-track","title":"Soft Rain on a Forest Track 🍁 30 Seconds of Calm","description":"Gentle rain and slow drips among tall pines and autumn leaves. 🌧️\n\nPhoto: Pexels\n\n#RainSounds #Forest #Autumn","youtube_id":null},

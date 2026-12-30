@@ -1,10 +1,12 @@
 # Last Ball Bouncing – hvordan lage en kulevideo
 
-Kjør `./setup.sh`. `k.py` har tre ferdige typer og felles hjelpere (text, circ, bg, note, audio).
+Kjør `./setup.sh`. `k.py` har fem ferdige typer (split, last, escape, race, paint) og felles hjelpere (text, circ, bg, note, audio).
 
     python3 k.py seeds                      # finner spennende forløp for last og escape
     python3 k.py still last 91 3 14 20 25   # testbilder: type, frø, tidspunkter -> last.jpg
     python3 k.py r last 91 ut.mp4           # ferdig video med lyd
+
+    python3 k.py pick race 150              # finner jevne forløp for race og paint (tid, frø, vinner, avstand ...)
 
 ## Krav
 - 1080x1920, 60 bilder/s, 20–30 s. Engelsk tekst, store bokstaver, lesbart på mobil.
@@ -19,9 +21,9 @@ YouTube kan stoppe inntekter for masseproduserte videoer. Hver nye video må ha 
 ikke bare nye farger eller et nytt frø. Lag gjerne en ny klasse i `k.py`. Ikke samme type to ganger på rad. Ideer:
 1. Last color: arenaen krymper for hvert liv som mistes
 2. Last color: treff på en annen kule stjeler et liv
-3. Fire farger maler gulvet, størst areal vinner
+3. (laget: `paint`) Fire farger maler gulvet, størst areal vinner
 4. Kule som vokser for hvert sprett til den fyller sirkelen
-5. Kappløp ned en bane med pinner, åtte kuler, én mållinje
+5. (laget: `race`) Kappløp ned en bane med pinner, åtte kuler, én mållinje
 6. Escape: to kuler, hvem kommer først ut?
 7. Kule som knuser en murvegg før tiden går ut
 8. Tyngdekraften snur hvert femte sekund
