@@ -1,17 +1,26 @@
 # Dette vet vi så langt
 Oppdateres av den daglige analysen. Produksjonsoppgavene leser denne FØR de lager nye videoer.
+Sist oppdatert: 31. des. 2026. Fallkurver er ikke klare for noen offentlig video ennå.
 
 ## Bekreftet (nok tall)
 Ingenting ennå.
 
 ## Tester nå (én ting om gangen per kanal)
-- Figur: ingen
-- Kuler: ingen
-- Regn: ingen
+- Figur: ingen. Vent på første fallkurve.
+- Kuler: ingen. Vent på første fallkurve.
+- Regn: kraftig vær mot rolig regn. Ta rain-08-night-road (tett nattregn) som neste fra køen. Behold lengde og titteloppsett.
+
+## Ser ut til (100–1000 visninger, ikke bevist)
+- Regn: vær med kraft får flere visninger enn rolig regn. Bølger 608 etter 15 timer. Etter ca. 41 timer: torden 232, byvindu 165, høstvei 21 (31. des. 2026).
+
+## Observasjoner (ingen regel ennå)
+- Figur: ep. 1 har 1170 og ep. 2 har 1218 etter 22 timer. For likt til å si hva som er best (31. des. 2026).
+- Kuler: «Every Bounce» har 1139 og «Pick a Color» 1095 etter 15 timer. For likt til å si hva som er best (31. des. 2026).
+- Gjetning, sjekkes mot kurven: «Every Bounce» har bare 4 kuler etter 3 s, så starten kan være for rolig.
+- Gjetning, sjekkes mot kurven: regnbildene er nesten like hele veien, så folk kan falle fra jevnt.
 
 ## Startregler til tallene sier noe annet
 - Det viktigste bildet kommer i første sekund. Ingen logo, tittelskjerm eller sakte åpning.
-- Vis innsatsen med få, store ord med en gang.
-- Noe nytt skal skje minst hvert 3. sekund.
+- Vis innsatsen med få, store ord med en gang (gjelder figur og kuler).
+- Noe nytt skal skje minst hvert 3. sekund (gjelder figur og kuler).
 - Avgjørelsen kommer helt mot slutten. Klipp straks etterpå, så videoen går rett i ny runde.
-- Regn, første døgn (30. des. 2026): torden 173 visninger, byvindu 152, høstvei 21. For lite til å være sikkert.

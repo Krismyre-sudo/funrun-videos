@@ -1,1 +1,154 @@
-{"videos":{},"days":[]}
+{
+ "videos": {
+  "TVBoPueqFAM": {
+   "visninger": {
+    "2026-12-31": 1218
+   },
+   "kanal": "FunRun",
+   "type": "figur",
+   "tittel": "Do NOT Open the Black Egg 😱 Bonk & Pip Ep. 2",
+   "publisert": "2026-12-30T09:21:17Z",
+   "lengde_s": 19,
+   "snitt_seertid_s": null,
+   "igjen_1s": null,
+   "igjen_3s": null,
+   "storste_fall_s": null
+  },
+  "1K6AeLImaDk": {
+   "visninger": {
+    "2026-12-31": 1170
+   },
+   "kanal": "FunRun",
+   "type": "figur",
+   "tittel": "He Thought It Was Breakfast... 🥚🦖 Bonk & Pip Ep. 1",
+   "publisert": "2026-12-30T09:21:04Z",
+   "lengde_s": 20,
+   "snitt_seertid_s": null,
+   "igjen_1s": null,
+   "igjen_3s": null,
+   "storste_fall_s": null
+  },
+  "-cEAhal7I94": {
+   "visninger": {
+    "2026-12-31": 1095
+   },
+   "kanal": "Last Ball Bouncing",
+   "type": "kuler",
+   "tittel": "Pick a Color. Only One Survives 🔴🔵🟢🟡",
+   "publisert": "2026-12-30T16:14:53Z",
+   "lengde_s": 27,
+   "snitt_seertid_s": null,
+   "igjen_1s": null,
+   "igjen_3s": null,
+   "storste_fall_s": null
+  },
+  "LXPdBzlYnUo": {
+   "visninger": {
+    "2026-12-31": 1139
+   },
+   "kanal": "Last Ball Bouncing",
+   "type": "kuler",
+   "tittel": "Every Bounce Makes One More Ball 🤯 Wait for 1,024",
+   "publisert": "2026-12-30T16:14:41Z",
+   "lengde_s": 24,
+   "snitt_seertid_s": null,
+   "igjen_1s": null,
+   "igjen_3s": null,
+   "storste_fall_s": null
+  },
+  "oSeYwLVVCT0": {
+   "visninger": {
+    "2026-12-31": 608
+   },
+   "kanal": "Rainy Little Places",
+   "type": "regn",
+   "tittel": "Stormy Waves and Rain 🌊 30 Seconds by the Sea",
+   "publisert": "2026-12-30T16:14:26Z",
+   "lengde_s": 31,
+   "snitt_seertid_s": null,
+   "igjen_1s": null,
+   "igjen_3s": null,
+   "storste_fall_s": null
+  },
+  "u6pD7q40iEQ": {
+   "visninger": {
+    "2026-12-31": 4
+   },
+   "kanal": "Rainy Little Places",
+   "type": "regn-lang",
+   "tittel": "14 Minutes of Rain on a City Window 🌧️ Relax, Study or Fall Asleep",
+   "publisert": "2026-12-29T14:31:30Z",
+   "lengde_s": 841,
+   "snitt_seertid_s": null,
+   "igjen_1s": null,
+   "igjen_3s": null,
+   "storste_fall_s": null
+  },
+  "4hthVFmhqTU": {
+   "visninger": {
+    "2026-12-30": 173,
+    "2026-12-31": 232
+   },
+   "kanal": "Rainy Little Places",
+   "type": "regn",
+   "tittel": "Thunder Over a Dark Sea ⛈️ 30 Seconds of Heavy Rain",
+   "publisert": "2026-12-29T14:14:46Z",
+   "lengde_s": 31,
+   "snitt_seertid_s": null,
+   "igjen_1s": null,
+   "igjen_3s": null,
+   "storste_fall_s": null
+  },
+  "P_qPCO_xKSE": {
+   "visninger": {
+    "2026-12-30": 152,
+    "2026-12-31": 165
+   },
+   "kanal": "Rainy Little Places",
+   "type": "regn",
+   "tittel": "City Lights Through a Rainy Window 🌃 30 Seconds of Calm",
+   "publisert": "2026-12-29T14:14:44Z",
+   "lengde_s": 31,
+   "snitt_seertid_s": null,
+   "igjen_1s": null,
+   "igjen_3s": null,
+   "storste_fall_s": null
+  },
+  "zLSulvaBFIA": {
+   "visninger": {
+    "2026-12-30": 21,
+    "2026-12-31": 21
+   },
+   "kanal": "Rainy Little Places",
+   "type": "regn",
+   "tittel": "Rain on a Quiet Autumn Road 🍂 30 Seconds of Calm",
+   "publisert": "2026-12-29T14:13:10Z",
+   "lengde_s": 31,
+   "snitt_seertid_s": null,
+   "igjen_1s": null,
+   "igjen_3s": null,
+   "storste_fall_s": null
+  }
+ },
+ "days": [
+  {
+   "dato": "2026-12-31",
+   "hentet": "2026-12-31T07:37Z",
+   "kanaler": {
+    "figur": {
+     "visninger_totalt": 2383,
+     "abonnenter": 1
+    },
+    "kuler": {
+     "visninger_totalt": 2195,
+     "abonnenter": 3
+    },
+    "regn": {
+     "visninger_totalt": 896,
+     "abonnenter": 3
+    }
+   },
+   "merknad": "Null (null) = ikke klart i analysen ennå. Ingen offentlige videoer hadde analysetall, så ingen fallkurver er hentet. Abonnenter er samlet antall; første måling, så ingen endring kan regnes ut. Visninger 2026-12-30 er hentet fra LEARNINGS.md."
+  }
+ ]
+}
