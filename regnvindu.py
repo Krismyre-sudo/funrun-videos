@@ -5,18 +5,19 @@ from scipy.signal import butter,sosfilt
 W,H,FPS=1080,1920,30
 src,out=sys.argv[1:3];T=float(sys.argv[3]) if len(sys.argv)>3 else 30;seed=int(sys.argv[4]) if len(sys.argv)>4 else 1
 R=np.random.default_rng(seed)
-im=cv2.imread(src);k=max(W*1.12/im.shape[1],H*1.12/im.shape[0]);im=cv2.resize(im,None,fx=k,fy=k,interpolation=cv2.INTER_CUBIC)
-y0=(im.shape[0]-int(H*1.12))//2;x0=(im.shape[1]-int(W*1.12))//2;im=im[y0:y0+int(H*1.12),x0:x0+int(W*1.12)].astype(np.float32)/255
-im=im**.76;drop=None
+im=cv2.imread(src);M=1.05;PX=float(sys.argv[5]) if len(sys.argv)>5 else .5;LYS=float(sys.argv[6]) if len(sys.argv)>6 else .76   # PX: utsnitt 0=venstre 1=høyre, LYS: lavere = lysere by
+k=max(W*M/im.shape[1],H*M/im.shape[0]);im=cv2.resize(im,None,fx=k,fy=k,interpolation=cv2.INTER_AREA)
+y0=(im.shape[0]-int(H*M))//2;x0=int((im.shape[1]-int(W*M))*PX);im=im[y0:y0+int(H*M),x0:x0+int(W*M)].astype(np.float32)/255
+im=im**LYS;drop=None
 def glow(a,s):
     hi=np.maximum(a-.45,0);return a+.9*cv2.GaussianBlur(hi,(0,0),s)
-near=glow(cv2.GaussianBlur(im,(0,0),2.0),14)       # klar rute: byen er tydelig
-fog=glow(cv2.GaussianBlur(im,(0,0),6.5),22)*.95+.012   # dugget rute: litt mykere
+near=glow(cv2.GaussianBlur(im,(0,0),.7),10)       # klar rute: byen er tydelig
+fog=glow(cv2.GaussianBlur(im,(0,0),1.7),14)*.98+.006   # dugget rute: litt mykere
 sharp=np.clip(im*1.35,0,1.4)
-drop=glow(cv2.GaussianBlur(sharp,(0,0),4),10)*1.25
+drop=glow(cv2.GaussianBlur(sharp,(0,0),4),10)*.92
 YY,XX=np.mgrid[0:H,0:W].astype(np.float32)
 # stående dråper
-N=6500
+N=2600
 def newdrops(n):
     r=np.clip(R.lognormal(1.25,.55,n),1.6,15);return np.c_[R.uniform(0,W,n),R.uniform(0,H,n),r,R.uniform(.9,1.25,n)]
 D=newdrops(N)
@@ -57,7 +58,7 @@ for _ in range(16):spawn()
 def step(dt,t):
     global clear
     clear*=np.float32(1-dt*.30)
-    if R.random()<dt*9:spawn(R.uniform(-40,H*.35))
+    if R.random()<dt*7:spawn(R.uniform(-40,H*.35))
     if R.random()<dt*2:spawn(R.uniform(0,H*.7))
     for q in runs:
         q['t']-=dt
@@ -82,7 +83,7 @@ def step(dt,t):
             else:j+=1
         i+=1
     runs[:]=[q for q in runs if q['y']<H+80]
-    for _ in range(R.poisson(dt*900)):
+    for _ in range(R.poisson(dt*330)):
         if len(D)<N*1.15:
             e=newdrops(1)[0];e[2]=min(e[2],9);add(*e)
 # regn ute, faller nedover
@@ -94,14 +95,14 @@ def outside(dt):
     return cv2.resize(cv2.GaussianBlur(l,(0,0),.8),(W,H))[...,None]*np.array([.17,.155,.145],np.float32)
 vig=(1-.28*np.clip(((XX/W-.5)**2+(YY/H-.5)**2)*2,0,1))[...,None]
 def frame(t,dt):
-    z=1.105-.035*t/max(T,30);cx,cy=im.shape[1]/2,im.shape[0]/2
+    z=1.045-.035*t/max(T,30);cx,cy=im.shape[1]/2,im.shape[0]/2
     def cam(a,dx=0,dy=0):
         return cv2.remap(a,(XX-W/2+dx)*z+cx,(YY-H/2+dy)*z+cy,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
     c=cv2.GaussianBlur(clear,(0,0),1.8)[...,None];c=np.clip(c,0,1)
     f=cam(fog)*(1-c)+cam(near)*c+outside(dt)
     gx=cv2.Sobel(c[...,0],cv2.CV_32F,1,0,ksize=5)/26            # vannsporet bryter lyset i kantene
-    wet=cam(near,gx*34,c[...,0]*10);e=np.minimum(np.abs(gx),1)[...,None]
-    f=f*(1-c)+wet*c;f=f*(1+.30*np.clip(-gx,-1,1)[...,None])+e*.035
+    wet=cam(near,gx*13,c[...,0]*4);e=np.minimum(np.abs(gx),1)[...,None]
+    f=f*(1-c)+wet*c;f=f*(1+.20*np.clip(-gx,-1,1)[...,None])+e*.035
     F=tuple(l.copy() for l in L)
     for q in runs:stamp(F,q['x'],q['y'],q['r'],1.12,tail=min(.75,.15+q['v']/800))
     ox,oy,a,s=F

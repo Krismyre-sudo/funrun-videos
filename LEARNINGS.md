@@ -5,7 +5,7 @@ Sist oppdatert: 31. des. 2026. Fallkurver er ikke klare for noen offentlig video
 ## Krav fra brukeren til regnvideoer (31. des. 2026, gjelder alltid)
 - Er det bølger i bildet, skal de rulle. Elv og annet vann skal også bevege seg. Aldri et stillbilde med bare regn over.
 - Regn på vindu: dråpene skal renne nedover, aldri vugge opp og ned.
-- Lag gjerne storby der byen synes tydelig bak ruta mens regnet renner på glasset. Verktøy: regnvindu.py i denne grenen.
+- Lag gjerne storby der byen synes tydelig bak ruta mens regnet renner på glasset. Byen skal være skarp og fylle minst halve bildet, med få nok dråper til at den synes godt. Verktøy: regnvindu.py i denne grenen (`python3 regnvindu.py bilde.jpg ut.mp4 30 2 .27 .95`, bilde: Pexels 23653083).
 - Ikke last opp rain-09-warm-window (dråpene vugger) eller rain-05-wooden-path (elva står stille) før de er laget på nytt.
 
 ## Bekreftet (nok tall)
