@@ -1,12 +1,12 @@
 # Last Ball Bouncing – hvordan lage en kulevideo
 
-Kjør `./setup.sh`. `k.py` har fem ferdige typer (split, last, escape, race, paint) og felles hjelpere (text, circ, bg, note, audio).
+Kjør `./setup.sh`. `k.py` har sju ferdige typer (split, last, escape, race, paint, takeover, dig) og felles hjelpere (text, circ, bg, note, audio).
 
     python3 k.py seeds                      # finner spennende forløp for last og escape
     python3 k.py still last 91 3 14 20 25   # testbilder: type, frø, tidspunkter -> last.jpg
     python3 k.py r last 91 ut.mp4           # ferdig video med lyd
 
-    python3 k.py pick race 150              # finner jevne forløp for race og paint (tid, frø, vinner, avstand ...)
+    python3 k.py pick race 150              # finner jevne forløp for race, paint, takeover og dig (tid, frø, vinner, avstand ...)
 
 ## Krav
 - 1080x1920, 60 bilder/s, 20–30 s. Engelsk tekst, store bokstaver, lesbart på mobil.
@@ -25,11 +25,11 @@ ikke bare nye farger eller et nytt frø. Lag gjerne en ny klasse i `k.py`. Ikke 
 4. Kule som vokser for hvert sprett til den fyller sirkelen
 5. (laget: `race`) Kappløp ned en bane med pinner, åtte kuler, én mållinje
 6. Escape: to kuler, hvem kommer først ut?
-7. Kule som knuser en murvegg før tiden går ut
+7. (laget: `dig`) Kule som knuser en murvegg før tiden går ut
 8. Tyngdekraften snur hvert femte sekund
 9. Kuler som blir til tråder: hvert sprett tegner en strek, og mønsteret avsløres til slutt
 10. 100 kuler, ett hull som åpner seg, den siste igjen vinner
-11. Rød mot blå: treff smitter fargen, hvilket lag tar alle?
+11. (laget: `takeover`) Rød mot blå: treff smitter fargen, hvilket lag tar alle?
 12. Kule med magnet i midten, treffer den målet?
 
 ## Filer
