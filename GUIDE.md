@@ -22,6 +22,8 @@ Bonk & Pip 1-2 were made before lib.js: scene code for the cliff, licking and eg
 
 Sets: `sets/bonkpip.js` (`valley()` = canyon, fire, shadow wall `w.wall`, Bonk, Pip; `silhouette(o)` = living shadow, move/scale the wrapper) and `sets/cabin6.js` (`cabin()`: five friends `w.p`, `w.sit`, `w.chair`, `w.plate`, `w.door`, `w.light(k,t)`, `w.front` = face light for close-ups).
 Traps: anything a scene hides must be shown again in reset(). Single short words are often misheard ("Rude." -> "How rude."): test the punchline first. Keep loud effects off the key word. A face leaning over a table goes black without `w.front`.
+`sets/floor13.js` (`world()`: lift, `w.open(k)`, `w.light`, `w.red`, hallway; `milo(key)`, `pizza(parent)`, `flick`). Sound `TICK a b rate`. Openable pizza box and label close-up: eps/floor13-002.js.
+Cabin 6 ep 2 ended with the empty seat answering "I did." in Sam's voice (it can copy voices). Floor 13 ep 2 ended with a countdown on Milo's own name tag, 0:11: "It's me?!" (box ordered in 1986 in his name).
 State of the story: Bonk & Pip 3 ended with the shadow opening its jaws, "Hungry for what?". Cabin 6 ep 1 ended with an unseen voice from the empty sixth seat: "Pass the salt, please."
 
 ## Series (10 each, 30 in all)

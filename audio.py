@@ -62,7 +62,10 @@ def crackle(a,b):
     t=a
     while t<b:crack(t);t+=.1+rng.random()*.25
 def _crack(t):crack(t)
-FX=dict(boom=boom,pop=pop,crack=crack,roar=roar,drone=drone,riser=riser,steps=steps,drums=drums,ding=ding,buzz=buzz,rumble=rumble,slide=slide,zap=zap,heart=heart,sting=sting,whoosh=whoosh,thud=thud,crackle=crackle)
+def TICK(a,b,r=2,g=.5):
+    t=a;k=0
+    while t<b-.02:add(ns(.05,1800 if k%2 else 1200,7000,90),t,g);add(swp(900 if k%2 else 700,500,.05,60),t,g*.5);t+=1/r;k+=1
+FX=dict(TICK=TICK,boom=boom,pop=pop,crack=crack,roar=roar,drone=drone,riser=riser,steps=steps,drums=drums,ding=ding,buzz=buzz,rumble=rumble,slide=slide,zap=zap,heart=heart,sting=sting,whoosh=whoosh,thud=thud,crackle=crackle)
 for name,*a in J['sfx']:FX[name](*a)
 from kokoro_onnx import Kokoro
 k=Kokoro('kokoro-v1.0.int8.onnx','voices-v1.0.bin');vx=np.zeros(n+sr*3);env={};nf=int(D*30)+2;ls=J['lines'];text=[]
