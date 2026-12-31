@@ -14,7 +14,7 @@ Ingenting ennå.
 ## Tester nå (én ting om gangen per kanal)
 - Figur: ingen. Vent på første fallkurve.
 - Kuler: ingen. Vent på første fallkurve.
-- Regn: kraftig vær mot rolig regn. Ta rain-08-night-road (tett nattregn) som neste fra køen. Behold lengde og titteloppsett.
+- Regn: kraftig vær mot rolig regn. Neste fra køen, i denne rekkefølgen: rain-12-rolling-waves (31. des.), rain-11-big-city-window (1. jan.), så rain-08-night-road. Behold lengde og titteloppsett.
 
 ## Ser ut til (100–1000 visninger, ikke bevist)
 - Regn: vær med kraft får flere visninger enn rolig regn. Bølger 608 etter 15 timer. Etter ca. 41 timer: torden 232, byvindu 165, høstvei 21 (31. des. 2026).
