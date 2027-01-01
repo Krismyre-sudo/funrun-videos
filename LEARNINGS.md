@@ -5,6 +5,9 @@ Sist oppdatert: 1. jan. 2027. Fallkurver finnes bare for to regnvideoer (torden 
 ## Krav fra brukeren til Bonk & Pip (1. jan. 2027, gjelder alltid)
 - Bedre samtaler og mer fengende innhold: figurene snakker til hverandre, med en vits tidlig, et løfte som brytes og en vending i siste replikk. Følg «Dialogue» i GUIDE.md på grenen `studio`. Første episode laget slik er ep. 4: sammenlign den med ep. 1–3 på samme alder.
 
+## Krav fra brukeren til figurvideoer (1. jan. 2027, gjelder alltid)
+- 3 om dagen. De skal være morsomme, og noen skal være skumle: omtrent 2 morsomme og 1 skummel. Ny serie med mer firkantede figurer: Gus & Dot (se GUIDE.md på `studio`). Sammenlign den med de andre seriene på samme alder.
+
 ## Krav fra brukeren til regnvideoer (31. des. 2026, gjelder alltid)
 - Er det bølger i bildet, skal de rulle. Elv og annet vann skal også bevege seg. Aldri et stillbilde med bare regn over. Bruk ekte videoklipp fra videos.pexels.com (hentes med curl) og bolgeregn.py i denne grenen (`python3 bolgeregn.py klipp.mp4 ut.mp4 0 30 .3`, klipp: Pexels 1757800).
 - Regn på vindu: dråpene skal renne nedover, aldri vugge opp og ned.

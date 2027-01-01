@@ -27,6 +27,7 @@ Tallene er 2–3 dager forsinket. Tomt svar betyr «ikke klart ennå», ikke nul
 - Endre én ting om gangen per kanal, ellers vet vi ikke hva som virket.
 
 ## Fordelingen i plan.json
+- Fra 1. jan. 2027 har brukeren valgt 3 figur, 1 kule og 1 regn. Foreslå gjerne endringer etter reglene under, men endre ikke uten et ja fra brukeren.
 - Rør den ikke før hver type har minst 6 videoer som er 4 dager eller eldre.
 - Deretter: flytt høyst 1 video per dag mellom typene, høyst én gang i uka, mot den som gir flest visninger og abonnenter per video.
 - Summen er alltid 5 (maks per døgn). Hver type beholder minst 1, så vi fortsatt lærer.
