@@ -1,0 +1,6 @@
+{"voices":{"B":["am_fenrir",0.94],"P":["af_bella",1.42],"X":["af_bella",1.62],"Q":["af_bella",1.42]},
+"lines":[[0.05,"B","It's eating the fire!",1.0],[3.5,"X","Yummy!",0.75],[4.95,"B","No fire. No light.",0.95],[6.5,"B","No light, no shadow!",0.95],
+[8.2,"B","We're safe!",0.9],[10.15,"P","Um, Bonk?",0.8],[11.4,"P","Now, everything is shadow.",0.8],[13.85,"B","Make light!",0.95],
+[16.95,"B","Yes! We did it, Pip!",0.95],[18.9,"B","Pip?",0.8],[19.9,"Q","I'm inside the wall!",0.8]],
+"reverb":[],
+"sfx":[["crackle",0,2.3],["rumble",0,2.5,0.5],["riser",0.5,2.5,0.45],["roar",0.9,0.3,1.0],["boom",2.5,1.1],["thud",2.52,0.8],["drone",2.7,8,0.35],["ding",6.35],["drums",8.1,10.0,120,0.3],["drone",10.1,13.8,0.55],["pop",11.35],["sting",11.1,0.3],["heart",11.6,16.6,110,0.45],["rumble",12,4.6,0.4],["crack",14.55],["zap",14.55],["crack",15.25],["zap",15.25],["crack",15.95],["zap",15.95],["roar",16.0,0.6,0.75],["whoosh",16.75,0.5,0.6],["boom",16.8,0.7],["crackle",16.9,18.6],["drone",18.7,21.8,0.2],["sting",19.3,0.35],["boom",21.5,0.9]]}

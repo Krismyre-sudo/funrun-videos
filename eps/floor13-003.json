@@ -1,0 +1,6 @@
+{"voices":{"A":["am_puck",1.0],"E":["af_sarah",0.92],"G":["am_onyx",0.88]},
+"lines":[[0.06,"A","Three seconds left!",1.0],[2.7,"E","Floor thirteen.",0.85],[4.88,"A","No! Lobby!",0.95],[6.25,"A","Every button is thirteen!",1.0],
+[8.4,"A","I'll leave a slice here.",1.0],[10.85,"E","Floor one.",0.85],[12.15,"A","That's my slice!",0.95],[13.45,"A","Who bit it?",0.9],
+[14.75,"E","Floor two.",0.85],[16.05,"A","They ate it all!",0.95],[18.05,"A","Close! Close! Close!",1.0],[20.0,"G","More, please!",0.72]],
+"reverb":["E","G"],
+"sfx":[["TICK",0,2.1,5],["heart",0,2.2,130,0.4],["riser",0.4,2.15,0.35],["ding",2.25],["slide",2.45,0.35,0.6],["boom",2.8,0.9],["drone",2.5,4.8,0.4],["thud",5.3,0.6],["TICK",5.95,6.7,16],["sting",5.95,0.35],["drone",5.8,8.2,0.35],["whoosh",8.7,0.5,0.4],["thud",9.3,0.7],["slide",10.2,0.5,0.5],["rumble",10.7,1.0,0.5],["ding",11.5],["slide",11.7,0.35,0.5],["sting",12.05,0.4],["drone",11.9,14.7,0.4],["rumble",14.7,0.9,0.5],["ding",15.25],["slide",15.5,0.35,0.5],["boom",15.9,0.9],["drone",15.6,18,0.5],["buzz",16,2,0.12],["heart",18,22,120,0.45],["zap",19.4],["drone",19.5,22,0.55],["riser",20.9,21.25,0.3],["sting",21.25,0.6],["boom",21.25,1.0]]}
