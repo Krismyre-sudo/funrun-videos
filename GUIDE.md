@@ -1,5 +1,5 @@
 # Blocky shorts studio (FunRun)
-Vertical 1080x1920, 30 fps, 16-24 s, English speech + captions, original blocky characters. Never use Roblox characters, logos or the word Roblox in titles: these are not made in Roblox.
+Vertical 1080x1920, 30 fps, 16-26 s, English speech + captions, original blocky characters. Never use Roblox characters, logos or the word Roblox in titles: these are not made in Roblox.
 
 ## Audience and tone
 General audience, aimed at 13+: suspense, dry humour, real stakes. Uploaded with made_for_kids=false, so write it for teens: no nursery tone, no toy-ad feel. Scary is fine; no gore, no suicide or self-harm, no sexual content, no real people, no brands, no known characters.
@@ -9,6 +9,15 @@ General audience, aimed at 13+: suspense, dry humour, real stakes. Uploaded with
 - A new turn every 2-3 s. 6-8 scenes. Vary shots: close, wide, over the shoulder.
 - Last 3 s: a NEW question, not an answer. Next episode opens on that exact moment and pays it off within 5 s.
 - Each episode must make sense alone. No two episodes with the same structure: YouTube limits repetitive mass-produced uploads.
+
+## Dialogue (user asked for better talk and a more gripping story, Jan 1 2027; mainly Bonk & Pip, good for all)
+- Characters talk TO each other: question, answer, comeback. Never just say what the picture already shows.
+- Bonk: loud, sure of himself, always wrong. Pip: small, dry, the smart one. Baby: few words, sweet and creepy. It wants Pip's place on Bonk's head.
+- One joke in the first 4 s ("Do something!" "I am! I'm screaming!").
+- One promise, want or fear between them, broken before the end ("I never lose anything!" -> "You lost me!").
+- Last line changes what we thought we knew ("Good. Now it's my turn.") and opens the next episode.
+- 14-16 short lines in 24-26 s, one caption color per speaker: Bonk yellow, Pip teal, baby purple. Run the speech check on each line; reword what it mishears.
+Best example: eps/bonk-pip-004.*
 
 ## Making an episode
 `./setup.sh` once. Files: `eps/<id>.js` (picture) and `eps/<id>.json` (voices, lines, sound). Best example: `eps/floor13-001.*`.
@@ -25,7 +34,7 @@ Traps: anything a scene hides must be shown again in reset(). Single short words
 `sets/floor13.js` (`world()`: lift, `w.open(k)`, `w.light`, `w.red`, hallway; `milo(key)`, `pizza(parent)`, `flick`). Sound `TICK a b rate`. Openable pizza box and label close-up: eps/floor13-002.js.
 Cabin 6 ep 2 ended with the empty seat answering "I did." in Sam's voice (it can copy voices). Floor 13 ep 2 ended with a countdown on Milo's own name tag, 0:11: "It's me?!" (box ordered in 1986 in his name).
 State of the story: Bonk & Pip 3 ended with the shadow opening its jaws, "Hungry for what?". Cabin 6 ep 1 ended with an unseen voice from the empty sixth seat: "Pass the salt, please."
-Bonk & Pip ep 4 ended with Bonk holding a torch and Pip's shadow on the wall without Pip: "I'm inside the wall!" (the missing baby of ep 5 is Pip). Floor 13 ep 3 ended with the guest of 1313, a pale old ghost in a grey 1986 suit, white mustache and napkin, who ate Milo's slice: "More, please." Figure code for him is in eps/floor13-003.js; torch, night light (`mood`) and eyes in the dark in eps/bonk-pip-004.js.
+Bonk & Pip ep 4: Bonk promised Pip "I never lose anything!". It ended with Pip as a shadow in the wall, "Bonk! You lost me!", and the black baby with its arms up: "Good. Now it's my turn." Ep 5 opens there: the missing baby is Pip, the black one wants his place, and Bonk must win him back. Floor 13 ep 3 ended with the guest of 1313, a pale old ghost in a grey 1986 suit, white mustache and napkin, who ate Milo's slice: "More, please." Figure code for him is in eps/floor13-003.js; torch, night light (`mood`) and eyes in the dark in eps/bonk-pip-004.js.
 Pip's high voice is often misheard: use full sentences at speed 0.8 and no loud sound under it. Never make a figure pitch black with a face: use clear ghost colors instead.
 
 ## Series (10 each, 30 in all)
