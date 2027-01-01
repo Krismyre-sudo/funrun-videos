@@ -76,6 +76,18 @@ if(p.cap){box(1.98,.55,1.72,p.cap,0,1.66,-.04,.24,o.h);box(1.5,.14,.95,p.cap,0,1
 o.arm=[-1,1].map(s=>{const g=grp(o.b,s*1.3,1.75,0);box(.62,1.0,.7,sr,0,-.35,0,.17,g);const e=grp(g,0,-.85,0);box(.6,.85,.66,sk,0,-.34,0,.17,e);g.e=e;return g});
 o.leg=[-1,1].map(s=>{const g=grp(o.root,s*.5,1.5,0);box(.82,.95,.85,pa,0,-.45,0,.15,g);const e=grp(g,0,-.8,0);box(.8,.5,.82,pa,0,-.2,0,.12,e);box(.88,.32,1.12,p.shoe||0xf3f3f3,0,-.52,.1,.12,e);g.e=e;return g});
 o.key=p.key||'B';return human(o)}
+/** Extra square person: sharp cubes, huge head, short legs. p:{key,skin,shirt,pants,hair,style:'flat'|'buns'} */
+export function cube(p={}){const o={root:new T.Group()};S.add(o.root);const sk=p.skin||0xe8ae82,sr=p.shirt||0x16a394,pa=p.pants||0x27325e,ha=p.hair||0xff7a1f,e=.035;
+o.b=grp(o.root,0,1.5,0);box(1.5,1.5,1.05,sr,0,.55,0,e,o.b);box(1.52,.3,1.07,pa,0,-.08,0,e,o.b);box(.62,.62,.06,0xffffff,0,.72,.53,.02,o.b);box(.34,.34,.06,ha,0,.72,.56,.02,o.b);
+o.h=grp(o.b,0,1.3,0);box(2.3,2.1,2.1,sk,0,1.05,0,e,o.h);
+o.f=new T.Mesh(new T.PlaneGeometry(2.05,1.9),new T.MeshStandardMaterial({map:faces.happy,transparent:true,depthWrite:false,roughness:.8}));o.f.position.set(0,1.0,1.062);o.f.renderOrder=1;o.h.add(o.f);
+{const g=new T.PlaneGeometry(2.05,1.9);g.translate(0,.293,0);o.m=new T.Mesh(g,new T.MeshStandardMaterial({map:mouths.happy,transparent:true,depthWrite:false,roughness:.8}));o.m.position.set(0,.707,1.07);o.m.renderOrder=2;o.h.add(o.m)}
+box(2.4,.62,2.2,ha,0,2.1,0,e,o.h);box(2.4,1.3,.5,ha,0,1.3,-.86,e,o.h);
+if(p.style=='buns')for(const s of[1,-1]){box(.9,.9,.9,ha,s*1.25,2.5,-.1,e,o.h);box(.42,1.1,1.2,ha,s*1.06,1.4,-.35,e,o.h)}
+else{for(let i=0;i<3;i++)box(.72,.5+.22*((i*2)%3),.72,ha,-.78+i*.78,2.55,.3-.3*(i%2),e,o.h)}
+o.arm=[-1,1].map(s=>{const g=grp(o.b,s*1.06,1.12,0);box(.56,.8,.6,sr,0,-.25,0,e,g);const q=grp(g,0,-.62,0);box(.55,.78,.58,sk,0,-.35,0,e,q);g.e=q;return g});
+o.leg=[-1,1].map(s=>{const g=grp(o.root,s*.39,1.4,0);box(.72,.85,.8,pa,0,-.4,0,e,g);const q=grp(g,0,-.75,0);box(.74,.6,.9,0xfafafa,0,-.34,.05,e,q);g.e=q;return g});
+o.key=p.key||'G';return human(o)}
 // egg
 export const shape=(g)=>{const p=g.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i);const k=1-.2*y;p.setX(i,p.getX(i)*k);p.setZ(i,p.getZ(i)*k);p.setY(i,y*1.3)}g.computeVertexNormals();return g};
 export function mkEgg(base,spot,crack,sd,glow){const c=document.createElement('canvas');c.width=c.height=512;const eg=c.getContext('2d'),tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;let last=-1;const gc=document.createElement('canvas');gc.width=gc.height=512;const gg=gc.getContext('2d'),gt=new T.CanvasTexture(gc);gt.colorSpace=T.SRGBColorSpace;
