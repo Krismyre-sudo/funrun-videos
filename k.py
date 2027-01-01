@@ -558,6 +558,164 @@ class Dig:
         elif s.win:text(f,'MADE IT!',CX,185,140,(90,225,255));text(f,f'{left:.1f} sec left',CX,345,120)
         else:text(f,'TOO LATE!',CX,185,140,(80,80,255));text(f,'0.0',CX,345,165,c)
         return f
+# ---- 8: a hundred balls, one moving hole, gravity flips
+class Hundred:
+    T=30;SUB=6;N=100;rad=29;RR=470;GO=.8
+    def __init__(s,seed=0,sim=False):
+        s.r=np.random.default_rng(seed);s.fx=random.Random(1);s.t=0;s.ev=[];s.pt=[];s.win=None;s.end=None;s.sim=sim;s.last=-1;s.lb=-1;s.out=[];s.hist=[];s.g=1;s.gy=1.;s.fl=0
+        P=[(x*62+(31 if q%2 else 0),q*54) for q in range(-8,9) for x in range(-8,9)];P=[p for p in P if math.hypot(*p)<s.RR-s.rad-6];P.sort(key=lambda p:math.hypot(p[0],p[1]-60));s.p=np.array(P[:s.N],float)
+        s.v=s.r.uniform(-260,260,(s.N,2));s.c=np.arange(s.N)%4;s.r.shuffle(s.c);s.w=s.r.choice([-1,1])*1.3;s.a=math.pi/2-s.w*s.r.uniform(.75,1.);s.G=math.radians(12)
+        if not sim:s.bg=bg((50,30,30));s.top=np.clip((np.arange(480)-395)/80,0,1)[:,None,None]
+    def snd(s,k,n,g,m=.04):
+        if s.t-s.last>m:s.ev.append((s.t,k,n,g));s.last=s.t
+    def step(s):
+        dt=1/FPS/s.SUB;R=s.rad
+        for _ in range(s.SUB):
+            s.t+=dt
+            if s.t<s.GO:continue
+            if ((s.a-s.g*math.pi/2)*np.sign(s.w))%math.tau<1.5 and ((s.a-s.g*math.pi/2)*np.sign(s.w))%math.tau>1. and s.win is None:s.g=-s.g;s.fl=1;s.ev.append((s.t,'b',0,.7));s.ev.append((s.t,'l',4 if s.g>0 else 9,.4))
+            for o in s.out:o[3]+=1500*o[5]*dt;o[0]+=o[2]*dt;o[1]+=o[3]*dt
+            if s.win is not None:continue
+            s.a=(s.a+s.w*dt)%math.tau;s.v[:,1]+=1500*s.g*dt;s.p+=s.v*dt;n=len(s.p)
+            D=s.p[:,None]-s.p[None];d=np.hypot(D[...,0],D[...,1]);I,J=np.where(np.triu(d<2*R,1))
+            if len(I):
+                q=np.maximum(d[I,J],1e-6);u=D[I,J]/q[:,None];o=(2*R-q)[:,None]*u*.42;np.add.at(s.p,I,o);np.add.at(s.p,J,-o)
+                k=((s.v[I]-s.v[J])*u).sum(1);m=k<0;z=(-.5*1.62*k*m)[:,None]*u*.8;np.add.at(s.v,I,z);np.add.at(s.v,J,-z)
+                if m.any() and -k.min()>330:s.snd('n',int(s.r.integers(4,12)),.16,.06)
+            d=np.hypot(*s.p.T);h=np.where(d+R>s.RR)[0]
+            if len(h):
+                an=(np.arctan2(s.p[h,1],s.p[h,0])-s.a+math.pi)%math.tau-math.pi;ok=np.abs(an)<s.G*.72;b=h[~ok];n=s.p[b]/d[b,None];vn=(s.v[b]*n).sum(1)
+                s.v[b]-=np.where(vn>0,1.72*vn,0)[:,None]*n;s.p[b]=n*(s.RR-R)
+                if len(vn) and vn.max()>420:s.snd('n',int(s.r.integers(0,6)),.2,.06)
+                go=[i for i in h[ok] if d[i]>s.RR-4]
+                for i in sorted(go,reverse=True):
+                    if len(s.p)==1:break
+                    s.out.append([*s.p[i],*(s.v[i]+s.p[i]/d[i]*260),s.c[i],1 if s.p[i][1]>0 else -1]);s.p=np.delete(s.p,i,0);s.v=np.delete(s.v,i,0);s.c=np.delete(s.c,i);s.lo=s.t
+                    if s.t-s.lb>.05:s.ev.append((s.t,'l' if len(s.p)<10 else 'n',int(7+(100-len(s.p))//12),.34));s.lb=s.t
+                    if not s.sim:
+                        for _ in range(5):a=s.a+s.fx.uniform(-.5,.5);k=s.fx.uniform(200,700);s.pt.append([CX+s.out[-1][0],CY+s.out[-1][1],k*math.cos(a),k*math.sin(a),s.fx.uniform(.2,.5),COL[s.out[-1][4]][0],s.fx.uniform(4,9)])
+                if len(s.p)==1:
+                    s.win=int(s.c[0]);s.wt=s.t;s.end=s.t+2.;s.ev.append((s.t,'b',0,1.2));[s.ev.append((s.t+.08+.1*q,'l',5+2*q,.45)) for q in range(6)]
+                    if not s.sim:
+                        for _ in range(150):a=s.fx.uniform(0,math.tau);k=s.fx.uniform(200,1100);s.pt.append([CX+s.p[0][0],CY+s.p[0][1],k*math.cos(a),k*math.sin(a),s.fx.uniform(.7,1.6),COL[s.win][0] if s.fx.random()<.65 else (255,255,255),s.fx.uniform(6,15)])
+        s.hist.append((len(s.p),len(set(s.c))))
+    def draw(s):
+        f=s.bg.copy();s.fl*=.93;s.gy+=(s.g-s.gy)*.16
+        ar=.10+.28*s.fl  # big arrow: which way is down
+        o=f.copy();y=CY+150*s.gy;cv2.line(o,(CX,int(CY-170*s.gy)),(CX,int(y-20*s.gy)),(230,215,205),54,AA);cv2.fillPoly(o,[np.int32([(CX-125,y-20*s.gy),(CX+125,y-20*s.gy),(CX,y+120*s.gy)])],(230,215,205),AA);f=cv2.addWeighted(o,ar,f,1-ar,0)
+        for q in s.out:
+            if -60<q[1]+CY<H+60:circ(f,q[0]+CX,q[1]+CY,s.rad,COL[q[4]][0]);circ(f,q[0]+CX,q[1]+CY,s.rad,(255,255,255),3)
+        a,g=math.degrees(s.a),math.degrees(s.G);cv2.ellipse(f,(CX,CY),(s.RR+10,)*2,0,a+g,a+360-g,(225,212,205),18,AA)
+        for z in (-1,1):q=s.a+z*s.G;circ(f,CX+(s.RR+10)*math.cos(q),CY+(s.RR+10)*math.sin(q),17,(80,205,255))
+        e=s.t-s.wt if s.win is not None else 0
+        for (x,y),c in zip(s.p,s.c):
+            if s.win is not None:q=1-(1-min(1,e*2.2))**3;x,y=x*(1-q),y*(1-q);r=s.rad+190*q
+            else:r=s.rad
+            if len(s.p)<=5 and s.win is None:circ(f,x+CX,y+CY,r+13+5*math.sin(s.t*9),COL[c][0],5)
+            circ(f,x+CX,y+CY,r,COL[c][0]);circ(f,x+CX,y+CY,r,(255,255,255),3 if r<60 else 10);circ(f,x+CX-r*.32,y+CY-r*.36,r*.17,(255,255,255))
+        n=[]
+        for q in s.pt:
+            q[0]+=q[2]/FPS;q[1]+=q[3]/FPS;q[3]+=900*s.g/FPS;q[4]-=1/FPS
+            if q[4]>0:circ(f,q[0],q[1],q[6]*min(1,q[4]*3),q[5]);n.append(q)
+        s.pt=n;f[:480]=(f[:480]*s.top+s.bg[:480]*(1-s.top)).astype(np.uint8)
+        Y=(90,225,255);k=len(s.p)
+        if s.win is None:
+            text(f,'LAST BALL INSIDE WINS',CX,185,80)
+            if s.t<2.6:text(f,'Pick a color!',CX,320,92,Y)
+            elif s.t<4.8:text(f,'Gravity keeps flipping!',CX,320,84,(80,80,255))
+            else:text(f,f'{k} left',CX,320,118,Y)
+        else:text(f,COL[s.win][1]+' WINS!',CX,250,150,COL[s.win][0])
+        for i in range(4):
+            x=60+245*i;m=int((s.c==i).sum());c=COL[i][0] if m else tuple(int(q*.3) for q in COL[i][0]);cv2.rectangle(f,(x,1560),(x+225,1680),c,-1);text(f,str(m),x+112,1620,76,(255,255,255) if m else (150,140,140))
+        return f
+# ---- 9: every bounce makes you bigger, the bigger ball bites the smaller one
+class Grow:
+    T=30;SUB=4;AW,AH=960,1080;OX,OY=60,490;GO=.9;MIN=27
+    def __init__(s,seed=0,sim=False):
+        r=random.Random(seed);s.rn=r;s.fx=random.Random(1);s.t=0;s.ev=[];s.pt=[];s.win=None;s.end=None;s.sim=sim;s.last=-1;s.star=None;s.nx=3.4;s.sh=0;s.b=[];s.lead=[];s.rat=[];s.ko=[];s.cut=0;s.cd={}
+        o=list(range(8));r.shuffle(o)
+        for k,i in enumerate(o):a=r.uniform(0,math.tau);s.b.append(dict(p=[165+210*(k%4),300+480*(k//4)],v=[math.cos(a),math.sin(a)],r=46.,d=46.,i=i,fl=0,kx=0.,al=True))
+        if not sim:s.bg=bg((38,40,26));s.tr=np.zeros((H,W,3),np.uint8)
+    def snd(s,k,n,g,m=.045):
+        if s.t-s.last>m:s.ev.append((s.t,k,n,g));s.last=s.t
+    def puff(s,x,y,i,n,K):
+        if not s.sim:
+            for _ in range(n):a=s.fx.uniform(0,math.tau);k=s.fx.uniform(.2,1)*K;s.pt.append([x+s.OX,y+s.OY,k*math.cos(a),k*math.sin(a),s.fx.uniform(.3,.9),RC[i][0] if s.fx.random()<.75 else (255,255,255),s.fx.uniform(5,14)])
+    def step(s):
+        dt=1/FPS/s.SUB
+        for _ in range(s.SUB):
+            s.t+=dt
+            if s.t<s.GO or s.win is not None:continue
+            L=[b for b in s.b if b['al']];cap=262 if len(L)==2 else 215
+            for b in L:
+                p,v,R=b['p'],b['v'],b['r'];b['fl']-=dt;b['kx']*=math.exp(-3*dt);sp=(760-1.25*R+9*s.t)*(1+b['kx']);p[0]+=v[0]*sp*dt;p[1]+=v[1]*sp*dt;hit=False
+                for k,M in ((0,s.AW),(1,s.AH)):
+                    if (p[k]<R and v[k]<0) or (p[k]>M-R and v[k]>0):
+                        v[k]=-v[k];j=s.rn.uniform(-.28,.28);c,q=math.cos(j),math.sin(j);w=[v[0]*c-v[1]*q,v[0]*q+v[1]*c]
+                        if w[k]*v[k]>.05:b['v']=v=w
+                        hit=True
+                    p[k]=min(M-R,max(R,p[k]))
+                if hit:b['r']=min(cap,R+2.6);s.snd('n',max(0,int(13-R/16)),.27)
+                if s.star and math.hypot(p[0]-s.star[0],p[1]-s.star[1])<R+34:
+                    X=s.star;s.star=None;s.nx=s.t+2.5;s.cut+=1;s.sh=1;b['r']=max(s.MIN+5,R*.58);b['fl']=.35;s.ev.append((s.t,'b',0,.8));s.ev.append((s.t,'l',3,.35));s.puff(X[0],X[1],b['i'],40,900)
+            for x in range(len(L)):
+                for y in range(x):
+                    A,B=L[x],L[y]
+                    if not(A['al'] and B['al']):continue
+                    dx,dy=B['p'][0]-A['p'][0],B['p'][1]-A['p'][1];d=math.hypot(dx,dy);S=A['r']+B['r']
+                    if 0<d<S:
+                        n=(dx/d,dy/d);ma,mb=A['r']**2,B['r']**2
+                        for C,g,u in ((A,-1,mb/(ma+mb)),(B,1,ma/(ma+mb))):
+                            for z in (0,1):C['p'][z]+=g*n[z]*(S-d)*u
+                            k=C['v'][0]*n[0]*g+C['v'][1]*n[1]*g
+                            if k<0:C['v'][0]-=2*k*n[0]*g;C['v'][1]-=2*k*n[1]*g
+                            e=.55 if C is (A if ma<mb else B) else .12
+                            for z in (0,1):C['v'][z]+=e*g*n[z]
+                            h=math.hypot(*C['v']) or 1;C['v']=[C['v'][0]/h,C['v'][1]/h]
+                        key=(min(A['i'],B['i']),max(A['i'],B['i']))
+                        if s.t>s.cd.get(key,0):
+                            s.cd[key]=s.t+.25;w,l=(A,B) if ma>mb else (B,A);e=(.34 if len(L)>2 else .42)*l['r']**2;w['r']=min(cap,math.sqrt(w['r']**2+.8*e));l['r']=math.sqrt(l['r']**2-e);l['fl']=.25;l['kx']=.7;s.snd('n',3+s.rn.randrange(3),.5,.03);s.puff(A['p'][0]+n[0]*A['r'],A['p'][1]+n[1]*A['r'],l['i'],9,500)
+                            if l['r']<s.MIN:
+                                l['al']=False;w['r']=min(cap,w['r']+7);s.ko.append(s.t);s.sh=.7;s.ev.append((s.t,'b',0,1.));s.ev.append((s.t,'l',4+len(s.ko),.4));s.puff(*l['p'],l['i'],45,800)
+                                if len(s.ko)==7:s.win=w['i'];s.wt=s.t;s.end=s.t+2.1;s.star=None;s.wb=w;s.ev.append((s.t,'b',0,1.2));[s.ev.append((s.t+.08+.1*q,'l',5+2*q,.45)) for q in range(6)]
+        if s.star is None and s.win is None and s.t>s.nx:
+            s.star=[s.rn.uniform(110,850),s.rn.uniform(110,970)]
+            if any(b['al'] and math.hypot(b['p'][0]-s.star[0],b['p'][1]-s.star[1])<b['r']+90 for b in s.b):s.star=None
+            else:s.nx=1e9;s.ev.append((s.t,'n',16,.2))
+        if len(s.ko)==6:s.rat.append([b['r'] for b in s.b if b['al']])
+        l=max((b for b in s.b if b['al']),key=lambda b:b['r'])['i']
+        if s.win is None and s.t>2 and (not s.lead or s.lead[-1][1]!=l):s.lead.append((s.t,l))
+    def num(s,f,b,x,y,r):text(f,str(b['i']+1),x,y,max(28,int(r*1.15)//6*6))
+    def draw(s):
+        f=s.bg.copy();s.sh*=.86;oy=s.OY+int(10*s.sh*math.sin(s.t*80));A=sorted((b for b in s.b if b['al']),key=lambda b:b['r'])
+        cv2.rectangle(f,(s.OX-8,oy-8),(s.OX+s.AW+7,oy+s.AH+7),(225,212,205),14,AA)
+        if s.star:
+            x,y=s.star[0]+s.OX,s.star[1]+oy;z=52+4*math.sin(s.t*9);P=np.int32([(x+(z if k%2==0 else z*.62)*math.sin(k*math.pi/10+s.t*3),y-(z if k%2==0 else z*.62)*math.cos(k*math.pi/10+s.t*3)) for k in range(20)]);cv2.fillPoly(f,[P],(235,235,240),AA);cv2.polylines(f,[P],True,(70,60,255),6,AA);circ(f,x,y,13,(70,60,255))
+        for b in A:
+            b['d']+=(b['r']-b['d'])*.3;r=b['d'];x,y=b['p'][0]+s.OX,b['p'][1]+oy
+            if s.win is not None:continue
+            g=max(0,b['fl'])/.35;circ(f,x,y,r,RC[b['i']][0]);circ(f,x,y,r,(255,255,255),5+int(8*g));circ(f,x-r*.42,y-r*.46,r*.12,(255,255,255));s.num(f,b,x,y,r)
+        if s.win is not None:
+            b=s.wb;q=1-(1-min(1,(s.t-s.wt)/.8))**3;R=f[s.OY:s.OY+s.AH,s.OX:s.OX+s.AW];x=b['p'][0]+(480-b['p'][0])*q;y=b['p'][1]+(540-b['p'][1])*q;r=b['r']+(735-b['r'])*q
+            T=R.copy();circ(T,x,y,r,RC[b['i']][0]);circ(T,x,y,r,(255,255,255),10);R[:]=T;text(f,str(b['i']+1),x+s.OX,y+s.OY,int(b['r']*1.15+(430-b['r']*1.15)*q)//8*8)
+        n=[]
+        for q in s.pt:
+            q[0]+=q[2]/FPS;q[1]+=q[3]/FPS;q[3]+=700/FPS;q[4]-=1/FPS
+            if q[4]>0:circ(f,q[0],q[1],q[6]*min(1,q[4]*3),q[5]);n.append(q)
+        s.pt=n;Y=(90,225,255)
+        if s.win is None:
+            text(f,'BIG EATS SMALL',CX,165,116);l=A[-1]
+            if s.t<2.6:q,c='Pick a number!',Y
+            elif s.t<5:q,c='Every bounce = bigger',Y
+            elif s.t<7.5:q,c='Saw = cut in half',(80,80,255)
+            elif len(A)==2:q,c='FINAL TWO!',(80,80,255)
+            else:q,c=f'{RC[l["i"]][1]} is biggest',RC[l['i']][0]
+            text(f,q,CX,295,80,c)
+        else:text(f,RC[s.win][1]+' ATE THEM ALL!',CX,225,104 if len(RC[s.win][1])<5 else 77,RC[s.win][0])
+        for i in range(8):
+            b=next(b for b in s.b if b['i']==i);x=125+118.5*i;c=RC[i][0] if b['al'] else tuple(int(q*.3) for q in RC[i][0]);circ(f,x,412,42,c);circ(f,x,412,42,(255,255,255) if b['al'] else (110,100,100),7 if b is A[-1] else 3);text(f,str(i+1),x,412,48,(255,255,255) if b['al'] else (130,120,120))
+            if not b['al']:cv2.line(f,(int(x-30),382),(int(x+30),442),(235,235,235),7,AA)
+        return f
 def pick(cls,n=120):
     out=[]
     for z in range(n):
@@ -569,6 +727,9 @@ def pick(cls,n=120):
         if cls is Race:out.append((round(o.wt,1),z,o.win+1,round(o.gap),len(o.ch),[round(o.wt-c,1) for c in o.ch[-3:]]))
         elif cls is Takeover:w=[k if o.win else o.N-k for k in o.hist];out.append((min(w),z,'t',round(o.wt,1),'win',COL[o.win][1],'low at',round(w.index(min(w))/FPS,1)))
         elif cls is Dig:out.append((round(o.LIM+o.GO-o.wt,2) if o.win else 99,z,'bricks',o.n,'balls',len(o.b)))
+        elif cls is Hundred:
+            k=next(i for i,h in enumerate(o.hist) if h[1]==1);a=[next(i for i,h in enumerate(o.hist) if h[0]<=m)/FPS for m in (50,10,5,3,2)];out.append((round(o.wt,1),z,COL[o.win][1],'one colour left',round(o.wt-k/FPS,1),'s before end; 50/10/5/3/2 left at',[round(x,1) for x in a]))
+        elif cls is Grow:out.append((round(o.wt,1),z,o.win+1,'ko',[round(x,1) for x in o.ko],'cuts',o.cut,'loser/winner 3 s before end',(lambda q:round(min(q[-180])/max(q[-180]),2) if len(q)>180 else 0)(o.rat),'lead',[(round(a,1),b+1) for a,b in o.lead[-3:]],len(o.lead)))
         else:
             q=sorted(o.pc)[::-1];out.append((round(q[0]-q[1],2),z,[round(c,1) for c in o.pc],o.stars,len(o.lead),[(round(a,1),b) for a,b in o.lead[-3:]]))
     return sorted(out)
@@ -590,9 +751,9 @@ if __name__=='__main__':
     n=sys.argv[2] if len(sys.argv)>2 else ''
     if sys.argv[1]=='seeds':print(*seeds());sys.exit()
     if sys.argv[1]=='pick':
-        for q in pick({'race':Race,'paint':Paint,'takeover':Takeover,'dig':Dig}[n],int(sys.argv[3])):print(*q)
+        for q in pick({'race':Race,'paint':Paint,'takeover':Takeover,'dig':Dig,'hundred':Hundred,'grow':Grow}[n],int(sys.argv[3])):print(*q)
         sys.exit()
-    z=int(sys.argv[3]);o={'race':lambda:Race(z),'paint':lambda:Paint(z),'takeover':lambda:Takeover(z),'dig':lambda:Dig(z),'split':Split,'last':lambda:Last(z),'escape':lambda:Escape(z)}[n]()
+    z=int(sys.argv[3]);o={'race':lambda:Race(z),'paint':lambda:Paint(z),'takeover':lambda:Takeover(z),'dig':lambda:Dig(z),'hundred':lambda:Hundred(z),'grow':lambda:Grow(z),'split':Split,'last':lambda:Last(z),'escape':lambda:Escape(z)}[n]()
     N=int(o.T*FPS)
     if sys.argv[1]=='still':
         ims=[];w=[float(q) for q in sys.argv[4:]]
