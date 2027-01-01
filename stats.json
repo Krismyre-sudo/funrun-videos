@@ -2,7 +2,8 @@
  "videos": {
   "TVBoPueqFAM": {
    "visninger": {
-    "2026-12-31": 1218
+    "2026-12-31": 1218,
+    "2027-01-01": 1217
    },
    "kanal": "FunRun",
    "type": "figur",
@@ -16,7 +17,8 @@
   },
   "1K6AeLImaDk": {
    "visninger": {
-    "2026-12-31": 1170
+    "2026-12-31": 1170,
+    "2027-01-01": 1394
    },
    "kanal": "FunRun",
    "type": "figur",
@@ -30,7 +32,8 @@
   },
   "-cEAhal7I94": {
    "visninger": {
-    "2026-12-31": 1095
+    "2026-12-31": 1095,
+    "2027-01-01": 1102
    },
    "kanal": "Last Ball Bouncing",
    "type": "kuler",
@@ -44,7 +47,8 @@
   },
   "LXPdBzlYnUo": {
    "visninger": {
-    "2026-12-31": 1139
+    "2026-12-31": 1139,
+    "2027-01-01": 1147
    },
    "kanal": "Last Ball Bouncing",
    "type": "kuler",
@@ -58,7 +62,8 @@
   },
   "oSeYwLVVCT0": {
    "visninger": {
-    "2026-12-31": 608
+    "2026-12-31": 608,
+    "2027-01-01": 732
    },
    "kanal": "Rainy Little Places",
    "type": "regn",
@@ -72,57 +77,171 @@
   },
   "u6pD7q40iEQ": {
    "visninger": {
-    "2026-12-31": 4
+    "2026-12-31": 4,
+    "2027-01-01": 4
    },
    "kanal": "Rainy Little Places",
    "type": "regn-lang",
    "tittel": "14 Minutes of Rain on a City Window 🌧️ Relax, Study or Fall Asleep",
    "publisert": "2026-12-29T14:31:30Z",
    "lengde_s": 841,
-   "snitt_seertid_s": null,
+   "snitt_seertid_s": 3,
    "igjen_1s": null,
    "igjen_3s": null,
-   "storste_fall_s": null
+   "storste_fall_s": null,
+   "analyse": {
+    "hentet": "2027-01-01",
+    "dekker": "2026-12-29",
+    "visninger": 3,
+    "engasjerte_visninger": 3,
+    "snitt_prosent": 0.42,
+    "nye_abonnenter": 0
+   }
   },
   "4hthVFmhqTU": {
    "visninger": {
     "2026-12-30": 173,
-    "2026-12-31": 232
+    "2026-12-31": 232,
+    "2027-01-01": 239
    },
    "kanal": "Rainy Little Places",
    "type": "regn",
    "tittel": "Thunder Over a Dark Sea ⛈️ 30 Seconds of Heavy Rain",
    "publisert": "2026-12-29T14:14:46Z",
    "lengde_s": 31,
-   "snitt_seertid_s": null,
-   "igjen_1s": null,
-   "igjen_3s": null,
-   "storste_fall_s": null
+   "snitt_seertid_s": 88,
+   "igjen_1s": 1.0,
+   "igjen_3s": 1.0,
+   "storste_fall_s": [
+    4.2,
+    7.8,
+    6.6
+   ],
+   "analyse": {
+    "hentet": "2027-01-01",
+    "dekker": "2026-12-29",
+    "visninger": 187,
+    "engasjerte_visninger": 61,
+    "snitt_prosent": 286.94,
+    "nye_abonnenter": 1
+   }
   },
   "P_qPCO_xKSE": {
    "visninger": {
     "2026-12-30": 152,
-    "2026-12-31": 165
+    "2026-12-31": 165,
+    "2027-01-01": 176
    },
    "kanal": "Rainy Little Places",
    "type": "regn",
    "tittel": "City Lights Through a Rainy Window 🌃 30 Seconds of Calm",
    "publisert": "2026-12-29T14:14:44Z",
    "lengde_s": 31,
-   "snitt_seertid_s": null,
-   "igjen_1s": null,
-   "igjen_3s": null,
-   "storste_fall_s": null
+   "snitt_seertid_s": 20,
+   "igjen_1s": 1.0,
+   "igjen_3s": 0.87,
+   "storste_fall_s": [
+    28.8,
+    4.5,
+    12.3
+   ],
+   "analyse": {
+    "hentet": "2027-01-01",
+    "dekker": "2026-12-29",
+    "visninger": 153,
+    "engasjerte_visninger": 16,
+    "snitt_prosent": 66.97,
+    "nye_abonnenter": 0
+   }
   },
   "zLSulvaBFIA": {
    "visninger": {
     "2026-12-30": 21,
-    "2026-12-31": 21
+    "2026-12-31": 21,
+    "2027-01-01": 21
    },
    "kanal": "Rainy Little Places",
    "type": "regn",
    "tittel": "Rain on a Quiet Autumn Road 🍂 30 Seconds of Calm",
    "publisert": "2026-12-29T14:13:10Z",
+   "lengde_s": 31,
+   "snitt_seertid_s": 11,
+   "igjen_1s": null,
+   "igjen_3s": null,
+   "storste_fall_s": null,
+   "analyse": {
+    "hentet": "2027-01-01",
+    "dekker": "2026-12-29",
+    "visninger": 21,
+    "engasjerte_visninger": 5,
+    "snitt_prosent": 38.46,
+    "nye_abonnenter": 0
+   }
+  },
+  "0TeQ7yfZYJw": {
+   "visninger": {
+    "2027-01-01": 1158
+   },
+   "kanal": "FunRun",
+   "type": "figur",
+   "tittel": "Who Set the 6th Plate? 🍽️ Cabin 6 Ep. 1",
+   "publisert": "2026-12-31T09:20:30Z",
+   "lengde_s": 20,
+   "snitt_seertid_s": null,
+   "igjen_1s": null,
+   "igjen_3s": null,
+   "storste_fall_s": null
+  },
+  "87fIAk88vjE": {
+   "visninger": {
+    "2027-01-01": 1237
+   },
+   "kanal": "FunRun",
+   "type": "figur",
+   "tittel": "NEVER Press 13 🛗 Floor 13 Ep. 1",
+   "publisert": "2026-12-31T09:20:22Z",
+   "lengde_s": 22,
+   "snitt_seertid_s": null,
+   "igjen_1s": null,
+   "igjen_3s": null,
+   "storste_fall_s": null
+  },
+  "WathUEbKQpU": {
+   "visninger": {
+    "2027-01-01": 983
+   },
+   "kanal": "Last Ball Bouncing",
+   "type": "kuler",
+   "tittel": "8 Balls, 1 Finish Line. Pick a Number 🏁",
+   "publisert": "2026-12-31T16:14:43Z",
+   "lengde_s": 27,
+   "snitt_seertid_s": null,
+   "igjen_1s": null,
+   "igjen_3s": null,
+   "storste_fall_s": null
+  },
+  "aI7EVmnH8qU": {
+   "visninger": {
+    "2027-01-01": 998
+   },
+   "kanal": "Last Ball Bouncing",
+   "type": "kuler",
+   "tittel": "12 Spinning Rings. Can It Escape? 🌀",
+   "publisert": "2026-12-31T16:14:12Z",
+   "lengde_s": 24,
+   "snitt_seertid_s": null,
+   "igjen_1s": null,
+   "igjen_3s": null,
+   "storste_fall_s": null
+  },
+  "CwnC9DctAuo": {
+   "visninger": {
+    "2027-01-01": 517
+   },
+   "kanal": "Rainy Little Places",
+   "type": "regn",
+   "tittel": "Storm Waves Rolling In 🌊 30 Seconds of Rain by the Sea",
+   "publisert": "2026-12-31T16:14:04Z",
    "lengde_s": 31,
    "snitt_seertid_s": null,
    "igjen_1s": null,
@@ -133,7 +252,7 @@
  "days": [
   {
    "dato": "2026-12-31",
-   "hentet": "2026-12-31T07:37Z",
+   "hentet": "2026-12-31T06:37Z",
    "kanaler": {
     "figur": {
      "visninger_totalt": 2383,
@@ -148,7 +267,35 @@
      "abonnenter": 3
     }
    },
-   "merknad": "Null (null) = ikke klart i analysen ennå. Ingen offentlige videoer hadde analysetall, så ingen fallkurver er hentet. Abonnenter er samlet antall; første måling, så ingen endring kan regnes ut. Visninger 2026-12-30 er hentet fra LEARNINGS.md."
+   "merknad": "Null (null) = ikke klart i analysen ennå. Ingen offentlige videoer hadde analysetall, så ingen fallkurver er hentet. Abonnenter er samlet antall; første måling, så ingen endring kan regnes ut. Visninger 2026-12-30 er hentet fra LEARNINGS.md. Klokkeslettet er rettet 1. jan.: 07:37 var norsk tid, ikke Z."
+  },
+  {
+   "dato": "2027-01-01",
+   "hentet": "2027-01-01T06:38Z",
+   "kanaler": {
+    "figur": {
+     "visninger_totalt": 4712,
+     "abonnenter": 4,
+     "sum_videoer": 5006,
+     "nye_visninger": 2618,
+     "nye_abonnenter": 3
+    },
+    "kuler": {
+     "visninger_totalt": 3992,
+     "abonnenter": 3,
+     "sum_videoer": 4230,
+     "nye_visninger": 1996,
+     "nye_abonnenter": 0
+    },
+    "regn": {
+     "visninger_totalt": 1531,
+     "abonnenter": 4,
+     "sum_videoer": 1689,
+     "nye_visninger": 659,
+     "nye_abonnenter": 1
+    }
+   },
+   "merknad": "Nye visninger er summen av de offentlige videoene, for kanaltallet henger etter. Analysen har bare 29. des., altså bare regn. igjen_1s/3s er andel av nivået ved start, blant dem som er med i fallkurven (ikke alle visninger). storste_fall_s er starten på ca. 1 s lange vinduer, største først. Ingen titler endret."
   }
  ]
 }
