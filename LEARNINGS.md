@@ -1,6 +1,6 @@
 # Dette vet vi så langt
 Oppdateres av den daglige analysen. Produksjonsoppgavene leser denne FØR de lager nye videoer.
-Sist oppdatert: 1. jan. 2027. Fallkurver finnes bare for to regnvideoer (torden og byvindu). Figur og kuler er ikke klare ennå.
+Sist oppdatert: 2. jan. 2027. Fallkurver finnes for sju videoer fra 29.–30. des.: to figur, to kuler og tre regn.
 
 ## Krav fra brukeren til Bonk & Pip (1. jan. 2027, gjelder alltid)
 - Bedre samtaler og mer fengende innhold: figurene snakker til hverandre, med en vits tidlig, et løfte som brytes og en vending i siste replikk. Følg «Dialogue» i GUIDE.md på grenen `studio`. Første episode laget slik er ep. 4: sammenlign den med ep. 1–3 på samme alder.
@@ -15,27 +15,28 @@ Sist oppdatert: 1. jan. 2027. Fallkurver finnes bare for to regnvideoer (torden 
 - Ikke last opp rain-09-warm-window (dråpene vugger) eller rain-05-wooden-path (elva står stille) før de er laget på nytt.
 
 ## Bekreftet (nok tall)
-Ingenting om innhold ennå.
+- Alle typer: et fall kommer mellom 4 og 6 s i alle sju videoene med kurve, uansett innhold: 8–24 % av dem som er igjen ved 4 s (tall 29.–30. des.). Årsaken er IKKE kjent. Plasseringen mot lignende videoer endrer seg nesten ikke der, så mye av fallet er trolig vanlig på YouTube. Ikke skyld på ett bestemt bilde. Mål: lavere fall enn 8 % for figur og 14 % for kuler.
 
 ## Tester nå (én ting om gangen per kanal)
-- Figur: ingen. Vent på første fallkurve.
-- Kuler: ingen. Vent på første fallkurve.
-- Regn: kraftig vær mot rolig regn. Fasit så langt: bølger 608 og 517 etter 14 timer. Neste er rolig: rain-11-big-city-window (1. jan.), så rain-08-night-road (kraftig). Behold lengde, titteloppsett og slutt til testen er ferdig.
+- Figur: noe uventet skal skje mellom 4 og 6 s, ikke opptelling eller gjentakelse. Gjelder neste NYE episode som lages (ferdige episoder endres ikke). Fasit: fall fra 4 til 6 s. Ep. 1 hadde 8 %, ep. 2 hadde 24 %.
+- Kuler: kulene skal være i bevegelse og lyden høres fra aller første bilde, med «Pick a color» synlig samtidig. Gjelder fra neste opplasting. For ferdige filer: klipp bort den stille starten med ffmpeg (ball-06 1,2 s, ball-08 0,8 s, ball-09 0,9 s), og se og lytt etterpå. Fasit: andel igjen etter 1 og 3 s. «Pick a Color» hadde 93 % og 87 %.
+- Regn: kraftig vær mot rolig regn. Etter 14 timer: bølger 608 og 517, rolig storbyvindu 415 (2. jan.). Kraftig leder, men det er bare én rolig video. Neste er rain-08-night-road (kraftig). Behold lengde, titteloppsett og slutt til testen er ferdig.
 
-## Ser ut til (100–1000 visninger, ikke bevist)
-- Regn: bølger får flest visninger. Stormbølger 608 og rullende bølger 517 etter 14 timer. Torden 173, byvindu 152 og høstvei 21 etter ca. 16 timer (1. jan. 2027).
-- Regn: men forskjellen kan skyldes dagen. Torden og byvindu kom samme dag og lå nesten likt (173 mot 152). Derfor trengs et rolig vindu nå.
-- Regn: torden holder på dem som blir. 100 % igjen etter 3 s og 78 % etter 15 s, snitt 88 s på 30 s video, altså mange runder. Bygger på 61 engasjerte av 187 visninger, og noen få som lar den gå lenge kan trekke snittet opp (tall fra 29. des.).
+## Ser ut til (ikke bevist)
+- Figur, ep. 2: 24 % faller fra mellom 4 og 6 s. Der klippes det fra slikkevitsen til dinomoren som teller «One. Two. Three.» mens eggene settes fram. I ep. 1 faller bare 8 % i samme tid. Opptelling som årsak er gjetning.
+- Figur, ep. 1: holder best av alle med 1000+ visninger. 91 % igjen etter 3 s, 69 % etter 15 s, snitt 42 s på 19 s video (448 engasjerte). Én vits, så egget som sprekker, så mammaen bak. Ep. 2: 86 %, 46 % og 19 s.
+- Kuler, slutten: folk går når det er avgjort. «Pick a Color»: halvparten av de gjenværende går fra 24,3 s, da YELLOW WINS kommer, og det er 1,9 s igjen. «Every Bounce»: en tredjedel går fra 21,4 s, etter eksplosjonen, mens 2 s med fallende streker gjenstår. Ferdige ball-06, 08 og 09 har også 1–2 s etter avgjørelsen. Dette er neste test: høyst 0,5 s etter avgjørelsen.
+- Kuler, starten: «Pick a Color» står helt stille og uten lyd i 1,0 s og mister 7 % det første sekundet, mot 4 % for «Every Bounce», der kula beveger seg. Sju av ni kulevideoer har 0,6–1,2 s stillstand i starten, og alle har minst 0,5 s uten lyd.
+- Kuler: «Every Bounce» åpner godt (93 % etter 3 s), men går fra 92 % til 56 % mellom 4 og 9 s. Det er bare 5 kuler etter 5 s og 20 etter 8,5 s. Gjetning: veksten er for treg der.
+- Regn: torden holder best. 99 % igjen etter 3 s og 73 % etter 15 s, snitt 69 s (81 engasjerte).
+- Regn: «Stormy Waves» får flere visninger, men holder dårligere: 96 % etter 3 s, bare 33 % etter 15 s (144 engasjerte). Bølgen står stille i bildet. Sammenlign med ekte rullende bølger (CwnC9DctAuo) når kurven kommer.
 
 ## Observasjoner (ingen regel ennå)
-- Figur: alle fire har 1158–1237 etter 21 timer, uansett historie: Floor 13 1237, Bonk & Pip 2 1218, Bonk & Pip 1 1170, Cabin 6 1158 (1. jan. 2027). Første døgn skiller dem ikke. Se på dag 2 og fallkurven.
-- Figur: på dag 2 fikk Bonk & Pip 1 224 nye visninger, Bonk & Pip 2 ingen (1. jan. 2027).
-- Kuler: etter 14 timer har Every Bounce 1139, Pick a Color 1095, 12 Rings 998 og 8 Balls 983. De to første fikk bare 8 og 7 nye på dag 2 (1. jan. 2027).
-- Regn, byvindu: 87 % igjen etter 3 s, 35 % etter 15 s. Bare 16 seere i kurven, så ingen konklusjon (tall fra 29. des.).
-- Største fall i byvindu: 28,8–29,7 s, rett før ny runde. Lyden tones helt ned der. I torden falt nesten ingen av samme sted, selv om lyden tones ned der også.
-- Største fall i torden: 4,2–5,1 s (5 prosentpoeng). Bildet er likt hele veien fram til første lyn ved 5,0 s.
-- Gjetning: tidligere lyn (innen 2 s) og lyd uten nedtoning på slutten kan holde på flere. Begge venter til testen over er ferdig. Ikke øk antall lynblink.
-- Gjetning, sjekkes mot kurven: «Every Bounce» har bare 4 kuler etter 3 s, så starten kan være for rolig.
+- Figur: etter 21 timer har Floor 13 ep. 2 1007, litt under de fire andre (1158–1237) (2. jan.).
+- Figur: Bonk & Pip ep. 3 har bare 2 visninger etter 21 timer. Videoen er offentlig og ferdig behandlet, og API-et viser ingen sperre. Årsaken er ukjent. Ikke slett eller last opp på nytt, og ikke bruk den som bevis mot serien.
+- Kuler: etter 14 timer har maling 1107 og gull 964, på nivå med de andre (983–1139). Alle fire eldre fikk 224–243 nye siste døgn, også de som sto stille dagen før. Ikke døm en video på dag 2 (2. jan.).
+- Regn: byvindu har 74 % etter 3 s og 24 % etter 15 s, men bare 27 engasjerte. Ingen konklusjon.
+- Gjetning, regn: tidligere lyn (innen 2 s) kan holde på flere. Venter til testen over er ferdig. Ikke øk antall lynblink.
 
 ## Startregler til tallene sier noe annet
 - Det viktigste bildet kommer i første sekund. Ingen logo, tittelskjerm eller sakte åpning.
