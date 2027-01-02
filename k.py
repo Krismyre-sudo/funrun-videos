@@ -718,7 +718,7 @@ class Grow:
         return f
 # ---- 10: strings tie you to the wall, other balls cut them, no strings = out
 class Strings:
-    T=32;SUB=6;RR=470;rad=40;LOCK=14.
+    T=32;SUB=6;RR=470;rad=40;LOCK=12.;IM=.6
     def __init__(s,seed=0,sim=False):
         r=random.Random(seed);s.rn=r;s.fx=random.Random(1);s.t=0;s.ev=[];s.pt=[];s.sn=[];s.win=None;s.end=None;s.sim=sim;s.last=-1;s.sh=0;s.ko=[];s.min=99;s.lk=False;s.b=[]
         for i in range(4):
@@ -760,12 +760,12 @@ class Strings:
                     x0,y0=o['p']
                     for q in list(o['st']):
                         ax,ay=s.RR*math.cos(q[0]),s.RR*math.sin(q[0]);ex,ey=ax-x0,ay-y0;m=ex*ex+ey*ey
-                        if m<1 or q[1]<.25:continue
+                        if m<1 or q[1]<.25 or b is o or o.get('im',0)>s.t:continue
                         u=((b['p'][0]-x0)*ex+(b['p'][1]-y0)*ey)/m
                         if not .0<u<1 or u*math.sqrt(m)<2*R:continue
                         hx,hy=x0+u*ex,y0+u*ey
                         if math.hypot(b['p'][0]-hx,b['p'][1]-hy)<R*.55 and s.t>.35:
-                            o['st'].remove(q);o['fl']=.25;s.snd('n',14-min(9,len(o['st'])),.45,.02);s.puff(hx,hy,COL[o['i']][0],8,420)
+                            o['st'].remove(q);o['fl']=.25;o['im']=s.t+s.IM;s.snd('n',14-min(9,len(o['st'])),.45,.02);s.puff(hx,hy,COL[o['i']][0],8,420)
                             if not s.sim:s.sn.append([x0,y0,hx,hy,ax,ay,s.t,o['i']])
                             if not o['st']:
                                 o['al']=False;s.ko.append(s.t);s.sh=1;s.ev.append((s.t,'b',0,1.1));s.puff(*o['p'],COL[o['i']][0],70,900)
@@ -817,10 +817,10 @@ class Strings:
         return f
 # ---- 11: everyone jumps on the beat, every landing cracks the floor
 class Floor:
-    T=34;C,RW=8,9;Z=120;OX,OY=60,500;HP=3
+    T=34;C,RW=10,11;Z=96;OX,OY=60,500;HP=3
     def __init__(s,seed=0,sim=False):
         r=random.Random(seed);s.rn=r;s.fx=random.Random(1);s.t=0;s.ev=[];s.pt=[];s.win=None;s.end=None;s.sim=sim;s.sh=0;s.ko=[];s.hp=[[s.HP]*s.C for _ in range(s.RW)];s.gone={};s.fall=[];s.beat=0;s.warn=None;s.rows=0;s.close=0
-        P=r.sample([(x,y) for x in range(s.C) for y in range(s.RW)],8);s.b=[dict(i=i,c=P[i],n=P[i],al=True,h=[r.choice((-1,0,1)),r.choice((-1,1))]) for i in range(8)];s.t0=-.2;s.D=.42;s.aim()
+        P=r.sample([(x,y) for x in range(s.C) for y in range(s.RW)],8);s.b=[dict(i=i,c=P[i],n=P[i],al=True,h=[r.choice((-1,0,1)),r.choice((-1,1))]) for i in range(8)];s.t0=-.2;s.D=.44;s.aim()
         s.ev.append((0,'n',5,.4));s.ev.append((.04,'n',9,.3))
         if not sim:s.bg=bg((40,26,40))
     def aim(s):
@@ -854,7 +854,7 @@ class Floor:
             O=[y for y in range(s.RW) if sum(h>0 for h in s.hp[y])>3]
             if O:s.warn=[s.rn.choice(O),s.t+1.3];s.ev.append((s.t,'l',1,.4))
         if s.t-s.t0<s.D:return
-        s.t0+=s.D;s.beat+=1;s.D=max(.3,.42-.005*s.t);br=0;out=[]
+        s.t0+=s.D;s.beat+=1;s.D=max(.34,.44-.005*s.t);br=0;out=[]
         for b in s.b:
             if not b['al']:continue
             b['c']=b['n'];x,y=b['c']
@@ -885,29 +885,29 @@ class Floor:
                 if s.warn and s.warn[0]==y and (s.t-s.warn[1]+1.3)%.5<.28:c=(235,235,255)
                 cv2.rectangle(f,(X+4,Y+4),(X+s.Z-5,Y+s.Z-5),c,-1);cv2.rectangle(f,(X+4,Y+4),(X+s.Z-5,Y+13),tuple(min(255,z+40) for z in c),-1)
                 if h<3:
-                    for a0,b0,a1,b1 in [(20,14,54,58),(54,58,44,104),(54,58,98,40)][:3 if h==2 else 3]+([(44,104,18,84),(98,40,106,86),(54,58,84,100)] if h==1 else []):cv2.line(f,(X+a0,Y+b0),(X+a1,Y+b1),(25,20,40),6,AA)
+                    for a0,b0,a1,b1 in [(16,14,43,46),(43,46,35,83),(43,46,78,32)]+([(35,83,14,67),(78,32,85,69),(43,46,67,80)] if h==1 else []):cv2.line(f,(X+a0,Y+b0),(X+a1,Y+b1),(25,20,40),6,AA)
         cv2.rectangle(f,(s.OX-10,s.OY-10+oy),(s.OX+s.Z*s.C+9,s.OY+s.Z*s.RW+9+oy),(225,212,205),12,AA)
         if s.warn:
             y=s.OY+(s.warn[0]+.5)*s.Z+oy
             for x,g in ((18,1),(1062,-1)):cv2.fillPoly(f,[np.int32([(x-14*g,y-30),(x-14*g,y+30),(x+30*g,y)])],(70,60,255),AA)
         for q in s.fall:
             k=(s.t-q[3])/.55
-            if k<1:r=44*(1-k);c=tuple(int(z*(1-.7*k)) for z in RC[q[0]][0]);circ(f,q[1],q[2]+oy,r,c);circ(f,q[1],q[2]+oy,r,(200,200,200),3);text(f,str(q[0]+1),q[1],q[2]+oy,max(12,int(54*(1-k))//6*6))
+            if k<1:r=37*(1-k);c=tuple(int(z*(1-.7*k)) for z in RC[q[0]][0]);circ(f,q[1],q[2]+oy,r,c);circ(f,q[1],q[2]+oy,r,(200,200,200),3);text(f,str(q[0]+1),q[1],q[2]+oy,max(12,int(48*(1-k))//6*6))
         u=min(1,max(0,(s.t-s.t0)/s.D));B=[]
         for b in s.b:
             if b['al'] and not(s.win is not None):
                 x0,y0=s.xy(b['c']);x1,y1=s.xy(b['n']);e=u;z=math.sin(math.pi*u);B.append((x0+(x1-x0)*e,y0+(y1-y0)*e+oy,z,b))
         for x,y,z,b in B:
-            o=f[max(0,int(y)-60):int(y)+70,max(0,int(x)-60):int(x)+60];m=o.copy();cv2.ellipse(f,(int(x),int(y+12)),(int(40-10*z),int(30-8*z)),0,0,360,(20,14,20),-1,AA);o[:]=cv2.addWeighted(o,.55,m,.45,0)
+            o=f[max(0,int(y)-60):int(y)+70,max(0,int(x)-60):int(x)+60];m=o.copy();cv2.ellipse(f,(int(x),int(y+10)),(int(33-8*z),int(25-7*z)),0,0,360,(20,14,20),-1,AA);o[:]=cv2.addWeighted(o,.55,m,.45,0)
         for x,y,z,b in sorted(B,key=lambda q:q[1]):
-            r=42+13*z;y=y-62*z;circ(f,x,y,r,RC[b['i']][0]);circ(f,x,y,r,(255,255,255),5);circ(f,x-r*.45,y-r*.5,r*.13,(255,255,255));text(f,str(b['i']+1),x,y,int(54+14*z)//4*4)
+            r=36+12*z;y=y-54*z;circ(f,x,y,r,RC[b['i']][0]);circ(f,x,y,r,(255,255,255),5);circ(f,x-r*.45,y-r*.5,r*.13,(255,255,255));text(f,str(b['i']+1),x,y,int(48+14*z)//4*4)
         n=[]
         for q in s.pt:
             q[0]+=q[2]/FPS;q[1]+=q[3]/FPS;q[3]+=700/FPS;q[4]-=1/FPS
             if q[4]>0:circ(f,q[0],q[1],q[6]*min(1,q[4]*3),q[5]);n.append(q)
         s.pt=n;Y=(90,225,255);A=[b for b in s.b if b['al']]
         if s.win is not None and s.win>=0:
-            q=1-(1-min(1,(s.t-s.wt)*2.5))**3;x,y=s.xy(s.wb['c']);x+=(CX-x)*q;y+=(1040-y)*q;r=42+190*q;circ(f,x,y,r,RC[s.win][0]);circ(f,x,y,r,(255,255,255),10);text(f,str(s.win+1),x,y,int(54+200*q)//8*8);text(f,RC[s.win][1]+' SURVIVES!',CX,230,112 if len(RC[s.win][1])<5 else 92,RC[s.win][0])
+            q=1-(1-min(1,(s.t-s.wt)*2.5))**3;x,y=s.xy(s.wb['c']);x+=(CX-x)*q;y+=(1040-y)*q;r=36+194*q;circ(f,x,y,r,RC[s.win][0]);circ(f,x,y,r,(255,255,255),10);text(f,str(s.win+1),x,y,int(54+200*q)//8*8);text(f,RC[s.win][1]+' SURVIVES!',CX,230,112 if len(RC[s.win][1])<5 else 92,RC[s.win][0])
         else:
             text(f,'THE FLOOR IS BREAKING',CX,165,80)
             if s.t<2.6:q,c='Pick a number!',Y

@@ -1,12 +1,12 @@
 # Last Ball Bouncing – hvordan lage en kulevideo
 
-Kjør `./setup.sh`. `k.py` har ni ferdige typer (split, last, escape, race, paint, takeover, dig, hundred, grow) og felles hjelpere (text, circ, bg, note, audio).
+Kjør `./setup.sh`. `k.py` har elleve ferdige typer (split, last, escape, race, paint, takeover, dig, hundred, grow, strings, floor) og felles hjelpere (text, circ, bg, note, audio).
 
     python3 k.py seeds                      # finner spennende forløp for last og escape
     python3 k.py still last 91 3 14 20 25   # testbilder: type, frø, tidspunkter -> last.jpg
     python3 k.py r last 91 ut.mp4           # ferdig video med lyd
 
-    python3 k.py pick race 150              # finner jevne forløp for race, paint, takeover, dig, hundred og grow (tid, frø, vinner, avstand ...)
+    python3 k.py pick race 150              # finner jevne forløp for race, paint, takeover, dig, hundred, grow, strings og floor (tid, frø, vinner, avstand ...)
 
 ## Krav
 - 1080x1920, 60 bilder/s, 20–30 s. Engelsk tekst, store bokstaver, lesbart på mobil.
@@ -31,6 +31,8 @@ ikke bare nye farger eller et nytt frø. Lag gjerne en ny klasse i `k.py`. Ikke 
 10. (laget: `hundred`) 100 kuler, ett hull som åpner seg, den siste igjen vinner
 11. (laget: `takeover`) Rød mot blå: treff smitter fargen, hvilket lag tar alle?
 12. Kule med magnet i midten, treffer den målet?
+13. (laget: `strings`) Tråder til veggen: andre kuler kutter dem, ingen tråder = ute
+14. (laget: `floor`) Alle hopper i takt, tre landinger lager hull i gulvet
 
 ## Filer
 Ferdige mp4 ligger i grenen `videos` som `<id>.mp4` (under 95 MB). Kode og `state.json` ligger i grenen `kuler`.
